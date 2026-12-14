@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>Hewerton Fotografia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06101f;--panel:#0c1b30;--blue:#2378d4;--blue2:#55a6ff;--text:#edf5ff;--muted:#9aadc4;--line:#1b3552}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102a49 0,#06101f 58%);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}header{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;border-bottom:1px solid var(--line);background:#06101fe8;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}.brand{font-weight:700;letter-spacing:.08em}.brand b{color:#66b2ff}.mark{display:inline-grid;place-items:center;width:35px;height:35px;margin-right:9px;border-radius:11px;background:linear-gradient(145deg,#4aa4ff,#14519b)}button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#193451;border:1px solid #294967}button.danger{background:#702d3a}button:disabled{opacity:.45;cursor:default}nav{display:flex;gap:8px}nav button{background:transparent;color:#c8d8eb}main{width:min(1160px,92vw);margin:auto;padding:35px 0 70px}.hero{padding:50px 0 35px;max-width:720px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--blue2);font-weight:700;text-transform:uppercase}.hero h1{font:700 clamp(38px,7vw,66px)/1.05 'Playfair Display',serif;margin:14px 0}.hero p,.muted{color:var(--muted);line-height:1.6}.search{display:flex;gap:10px;max-width:650px}input,select{width:100%;background:#081729;border:1px solid #29415d;border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue2)}.head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px;gap:12px}.head h2{font:600 27px 'Playfair Display',serif;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.album{border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden;cursor:pointer}.cover{height:155px;background:linear-gradient(135deg,#173e66,#091729);display:grid;place-items:center;color:#8dc4ff;font-size:40px}.info{padding:15px}.info h3{margin:0 0 5px}.info small{color:var(--muted)}.panel{background:linear-gradient(160deg,#0d2037,#091729);border:1px solid var(--line);border-radius:15px;padding:20px;margin:16px 0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.photo{position:relative;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#0b1b2d}.photo img{width:100%;height:205px;object-fit:cover;display:block}.photo .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#ffffffb8;font-size:clamp(17px,3vw,25px);font-weight:700;letter-spacing:.13em;text-shadow:0 2px 8px #000;transform:rotate(-25deg);background:repeating-linear-gradient(135deg,transparent 0 105px,#00000008 105px 210px)}.photo .pid{padding:8px 10px;color:#9aadc4;font-size:11px}.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.row>*{flex:1}.fit{flex:0 0 auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;color:#b9cbe0;margin-bottom:6px}.hidden{display:none!important}.empty{border:1px dashed #29415d;border-radius:13px;padding:30px;text-align:center;color:var(--muted)}.status{font-size:12px;color:var(--muted);margin-top:10px}.albumrow{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.albumrow .grow{flex:1}.pill{display:inline-block;border:1px solid #31587c;color:#a9d2ff;border-radius:30px;padding:3px 9px;font-size:11px}.download{display:inline-block;margin:0 10px 10px;color:#80c0ff;text-decoration:none;font-size:13px}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#7890aa;font-size:12px}#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:8;background:#153454;border:1px solid #37658f;padding:12px 17px;border-radius:11px;max-width:90vw}
+@media(max-width:650px){header{padding:0 4vw}.brand{font-size:12px}nav button{font-size:12px;padding:8px 5px}main{padding-top:20px}.hero{padding-top:35px}.search{flex-direction:column}.formgrid{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}}
+.photo .own{padding:9px 10px 0;font-weight:700}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0485a;margin-right:6px}.dot.on{background:#3ecf8e}#status{font-size:12px;color:var(--muted);margin-right:10px}.mini{display:flex;gap:8px;align-items:center;margin-top:6px}.mini input{padding:8px 10px}.mini button{padding:8px 12px;white-space:nowrap}
+.photo img{user-select:none;-webkit-user-drag:none}.photo.free{border-color:#3ecf8e}.badge{position:absolute;top:8px;left:8px;background:#1f9d6b;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;z-index:2}a.download{display:block;margin:6px 10px;padding:9px;border-radius:10px;background:#1f9d6b;color:#fff!important;text-align:center;font-weight:700}
+</style></head><body>
+<header><div class="brand"><span class="mark">H</span>HEWERTON <b>FOTOGRAFIA</b></div><div style="display:flex;align-items:center"><span id="status"><i class="dot"></i><span id="statusTxt">Conectando…</span></span><nav><button id="homeBtn">Início</button><button id="adminBtn">Fotógrafo</button></nav></div></header>
+<main>
+<section id="home"><div class="hero"><div class="eyebrow">Momentos que merecem ser lembrados</div><h1>Suas memórias,<br><span style="color:#68b2ff">em cada detalhe.</span></h1><p>Encontre seu evento, visualize as fotografias e adquira suas imagens favoritas.</p><div class="search"><input id="search" placeholder="Digite o nome do cliente ou evento"><button id="searchBtn">Buscar álbum</button></div></div><div class="head"><div><div class="eyebrow">Galeria</div><h2>Álbuns disponíveis</h2></div><span class="muted" id="count"></span></div><div class="grid" id="albums"><div class="empty">Carregando galeria…</div></div></section>
+<section id="gallery" class="hidden"><div class="toolbar"><button class="secondary" id="back">← Voltar</button></div><div class="head"><div><div class="eyebrow">Galeria do cliente</div><h2 id="galleryName"></h2><p class="muted" id="galleryDesc"></p></div></div><div class="panel"><div class="row"><div class="field"><label>Seu nome</label><input id="clientName" placeholder="Nome para identificar o pedido"></div><div class="fit"><span class="muted" id="selectedCount">0 selecionadas</span><button id="sendSelection">Solicitar fotos</button></div></div></div><div id="photos" class="photos"></div></section>
+<section id="admin" class="hidden"><div class="head"><div><div class="eyebrow">Área restrita</div><h2>Painel do fotógrafo</h2></div><button id="logout" class="secondary hidden fit">Sair</button></div>
+
+<div id="login" class="panel" style="max-width:460px"><h3>Acesso do fotógrafo</h3><div class="field"><label>Senha</label><input id="adminPass" type="password" placeholder="Digite a senha" autocomplete="current-password"></div><button id="loginBtn" style="width:100%;margin-top:12px">Entrar</button></div>
+<div id="adminContent" class="hidden">
+<div class="panel"><h3>Novo álbum</h3><div class="formgrid"><div class="field"><label>Nome do álbum</label><input id="albumName" placeholder="Ex.: Ensaio família Silva"></div><div class="field"><label>Descrição</label><input id="albumDesc" placeholder="Data ou descrição"></div></div><button id="createAlbum" style="margin-top:12px">Criar álbum</button></div>
+<div class="panel"><h3>Álbuns (renomear)</h3><div id="albumAdmin"></div></div>
+<div class="panel"><h3>Enviar fotografias</h3><div class="formgrid"><div class="field"><label>Álbum</label><select id="albumSelect"></select></div><div class="field"><label>Nome de quem é a foto</label><input id="photoOwner" placeholder="Ex.: Maria Silva"></div></div><div class="field" style="margin-top:12px"><label>Arquivos de imagem (até 8 MB cada). Cada foto recebe um ID único automático.</label><input id="files" type="file" accept="image/*" multiple></div><button id="upload" style="margin-top:12px">Enviar com marca-d'água</button><div class="status" id="uploadStatus"></div></div>
+<div class="panel"><h3>Fotografias, donos e liberações</h3><div id="photoAdmin"></div></div>
+<div class="panel"><h3>Solicitações dos clientes</h3><div id="selections"></div></div>
+<div class="panel"><h3>Alterar senha do painel</h3><div class="formgrid"><div class="field"><label>Nova senha (mín. 8 caracteres)</label><input id="newPass" type="password" autocomplete="new-password"></div><div class="field"><label>Repita a nova senha</label><input id="newPass2" type="password" autocomplete="new-password"></div></div><button id="changePass" style="margin-top:12px">Alterar senha</button><div class="status">Exige o plugin Dynamic Security no Mosquitto (veja o README).</div></div>
+</div></section>
+</main><footer>© <span id="year"></span> Hewerton Fotografia</footer><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const CFG={
+  broker:"wss://SEU-DOMINIO:9001",
+  publicUser:"gallery_public",
+  publicPass:"SENHA_PUBLICA_LIMITADA",
+  photographerUser:"hewerton_photographer",
+  root:"hewerton/v2",
+  chunkChars:18000,
+  maxPhotoBytes:8*1024*1024,
+  minPass:8
+};
+const CTL='$CONTROL/dynamic-security/v1';
+let pendingCtl=null,conn=null,adminConn=null,isAdmin=false,albums={},photoMeta={},previewParts={},downloadParts={},originalParts={},photoUrls={},downloadUrls={},selections=[],activeAlbum=null,chosen=new Set();
+const $=id=>document.getElementById(id),T=(...p)=>[CFG.root,...p].join('/'),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}
+function view(id){['home','gallery','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function setStatus(on){$('statusTxt').textContent=on?'Conectado':'Offline';document.querySelector('#status .dot').classList.toggle('on',on)}
+function connectMqtt(user,pass,adminMode=false){return new Promise((resolve,reject)=>{
+  const c=mqtt.connect(CFG.broker,{username:user,password:pass,clean:true,clientId:'hew_'+(adminMode?'admin':'public')+'_'+uid().slice(0,8),reconnectPeriod:adminMode?0:4000,connectTimeout:12000});
+  let ok=false;
+  c.on('connect',()=>{
+    if(!adminMode)setStatus(true);
+    c.subscribe(adminMode?[T('#'),CTL+'/response']:[T('albums','+'),T('photos','+','preview','meta'),T('photos','+','preview','chunk','+'),T('downloads','+','meta'),T('downloads','+','chunk','+')],{qos:1});
+    if(!ok){ok=true;resolve(c)}});
+  c.on('message',(topic,p)=>{try{
+    if(topic.startsWith('$CONTROL')){ctlReply(JSON.parse(p.toString()));return}
+    receive(topic,JSON.parse(p.toString()))}catch(e){}});
+  c.on('close',()=>{if(!adminMode)setStatus(false)});
+  c.on('error',e=>{if(!ok){c.end(true);reject(e)}});
+})}
+function pub(c,t,obj,retain=true){return new Promise((resolve,reject)=>c.publish(t,JSON.stringify(obj),{qos:1,retain},e=>e?reject(e):resolve()))}
+function receive(t,m){const p=t.split('/'),kind=p[2],id=p[3],sub=p[4],part=p[5],idx=p[6];
+  if(kind==='albums'){m.deleted?delete albums[id]:albums[id]=m;renderAlbums();if(isAdmin)renderAdmin()}
+  else if(kind==='photos'){const ph=photoMeta[id]??={};
+    if(sub==='preview'&&part==='meta'){ph.meta=m;ph.album_id=m.album_id;buildDataUrl(id,'preview')}
+    else if(sub==='preview'&&part==='chunk'){(previewParts[id]??={})[idx]=m.data;buildDataUrl(id,'preview')}
+    else if(sub==='original'&&part==='meta')ph.originalMeta=m;
+    else if(sub==='original'&&part==='chunk')(originalParts[id]??={})[idx]=m.data}
+  else if(kind==='downloads'){downloadParts[id]??={};if(sub==='meta'){downloadParts[id].meta=m;buildDownload(id)}else if(sub==='chunk'){downloadParts[id][part]=m.data;buildDownload(id)}}
+  else if(kind==='selections'){if(!selections.some(x=>x.id===m.id)){selections.push(m);if(isAdmin)renderSelections()}}
+}
+function buildDataUrl(id,type){const meta=photoMeta[id]?.meta;if(!meta)return;const obj=previewParts[id]||{};let b='';for(let i=0;i<meta.chunks;i++){if(!obj[i])return;b+=obj[i]}photoUrls[id]=`data:${meta.type};base64,${b}`;if(activeAlbum===meta.album_id)renderPhotos();if(isAdmin)renderPhotoAdmin()}
+function buildDownload(id){const o=downloadParts[id];if(!o?.meta)return;let b='';for(let i=0;i<o.meta.chunks;i++){if(!o[i])return;b+=o[i]}const raw=atob(b),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);downloadUrls[id]=URL.createObjectURL(new Blob([bytes],{type:o.meta.type}));if(activeAlbum===o.meta.album_id)renderPhotos();if(isAdmin)renderPhotoAdmin()}
+function renderAlbums(){const q=$('search').value.toLocaleLowerCase('pt-BR');const a=Object.values(albums).filter(x=>!x.deleted&&(x.name+' '+(x.description||'')).toLocaleLowerCase('pt-BR').includes(q));$('count').textContent=a.length+' álbum(s)';$('albums').innerHTML=a.map(x=>`<article class="album" data-id="${esc(x.id)}"><div class="cover">▧</div><div class="info"><h3>${esc(x.name)}</h3><small>${esc(x.description||'Galeria de fotografias')}</small></div></article>`).join('')||'<div class="empty">Nenhum álbum disponível.</div>';document.querySelectorAll('.album').forEach(e=>e.onclick=()=>openAlbum(e.dataset.id))}
+function openAlbum(id){activeAlbum=id;chosen.clear();$('galleryName').textContent=albums[id].name;$('galleryDesc').textContent=albums[id].description||'';$('clientName').value='';view('gallery');renderPhotos()}
+function renderPhotos(){const arr=Object.entries(photoMeta).filter(([id,p])=>p.album_id===activeAlbum&&photoUrls[id]);
+  $('photos').innerHTML=arr.map(([id,p])=>`<article class="photo ${downloadUrls[id]?'free':''}">${downloadUrls[id]?'<span class="badge">Download liberado</span>':''}<img src="${photoUrls[id]}" alt="Prévia protegida" draggable="false"><div class="wm">HEWERTON FOTOGRAFIA</div><div class="own">${esc(p.meta?.owner||'Sem nome')}</div><div class="pid">ID: ${esc(id)}</div>${downloadUrls[id]?`<a class="download" download="${esc((p.meta?.owner||'foto').replace(/\s+/g,'-'))}-${esc(id.slice(0,8))}.jpg" href="${downloadUrls[id]}">Baixar foto</a>`:'<span class="download">Download não liberado</span>'}<div style="padding:0 10px 10px"><label style="font-size:12px"><input type="checkbox" data-choice="${esc(id)}" style="width:auto" ${chosen.has(id)?'checked':''}> Selecionar fotografia</label></div></article>`).join('')||'<div class="empty">Nenhuma fotografia disponível neste álbum.</div>';
+  document.querySelectorAll('[data-choice]').forEach(c=>c.onchange=()=>{c.checked?chosen.add(c.dataset.choice):chosen.delete(c.dataset.choice);$('selectedCount').textContent=chosen.size+' selecionadas'})}
+async function sendSelection(){const name=$('clientName').value.trim();if(!name||!chosen.size)return toast('Informe seu nome e selecione fotos.');const s={id:uid(),album_id:activeAlbum,client:name,photo_ids:[...chosen],created_at:Date.now()};await pub(conn,T('selections',s.id),s,false);toast('Solicitação enviada.');chosen.clear();$('selectedCount').textContent='0 selecionadas';renderPhotos()}
+function renderAdmin(){const a=Object.values(albums).filter(x=>!x.deleted),cur=$('albumSelect').value;
+  $('albumSelect').innerHTML=a.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(albums[cur])$('albumSelect').value=cur;
+  $('albumAdmin').innerHTML=a.map(x=>`<div class="albumrow"><input data-albumname="${esc(x.id)}" value="${esc(x.name)}"><button class="secondary fit" data-rename="${esc(x.id)}">Renomear</button></div>`).join('')||'<div class="empty">Nenhum álbum criado.</div>';
+  document.querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>renameAlbum(b.dataset.rename));renderPhotoAdmin();renderSelections()}
+function renderPhotoAdmin(){const a=Object.entries(photoMeta).filter(([id,p])=>p.meta);
+  $('photoAdmin').innerHTML=a.map(([id,p])=>`<div class="albumrow" style="align-items:flex-start"><div class="grow"><b>${esc(p.meta.name||'Fotografia')}</b><div class="muted">ID: ${esc(id)} · ${esc(albums[p.album_id]?.name||'Álbum')}</div><span class="pill">${downloadUrls[id]?'Download liberado':'Protegida'}</span><div class="mini"><input data-owner="${esc(id)}" value="${esc(p.meta.owner||'')}" placeholder="Nome de quem é a foto"><button class="secondary" data-saveowner="${esc(id)}">Salvar nome</button></div></div><button class="secondary" data-release="${esc(id)}">${downloadUrls[id]?'Liberada':'Liberar download'}</button></div>`).join('')||'<div class="empty">Nenhuma foto enviada.</div>';
+  document.querySelectorAll('[data-release]').forEach(b=>b.onclick=()=>releasePhoto(b.dataset.release));
+  document.querySelectorAll('[data-saveowner]').forEach(b=>b.onclick=()=>saveOwner(b.dataset.saveowner))}
+function renderSelections(){$('selections').innerHTML=selections.map(s=>`<div class="albumrow"><div class="grow"><b>${esc(s.client)}</b><div class="muted">${esc(albums[s.album_id]?.name||'Álbum')} · ${s.photo_ids.length} foto(s) solicitada(s)</div><small>${s.photo_ids.map(esc).join(', ')}</small></div></div>`).join('')||'<div class="empty">Nenhuma solicitação recebida.</div>'}
+async function createAlbum(){const name=$('albumName').value.trim();if(!name)return toast('Informe o nome do álbum.');const id=uid();await pub(adminConn,T('albums',id),{id,name,description:$('albumDesc').value.trim(),created_at:Date.now()});$('albumName').value='';$('albumDesc').value='';toast('Álbum criado.')}
+async function renameAlbum(id){const name=document.querySelector(`[data-albumname="${id}"]`).value.trim();if(!name)return toast('O álbum precisa de um nome.');await pub(adminConn,T('albums',id),{...albums[id],name});toast('Álbum renomeado.')}
+async function saveOwner(id){try{const owner=document.querySelector(`[data-owner="${id}"]`).value.trim(),p=photoMeta[id];
+  if(p.meta)await pub(adminConn,T('photos',id,'preview','meta'),{...p.meta,owner});
+  if(p.originalMeta)await pub(adminConn,T('photos',id,'original','meta'),{...p.originalMeta,owner});
+  if(downloadParts[id]?.meta)await pub(adminConn,T('downloads',id,'meta'),{...downloadParts[id].meta,owner});toast('Nome atualizado.')}catch(e){toast(e.message)}}
+function fileToBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
+async function watermarked(file){const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas');const scale=Math.min(1,1500/bitmap.width);canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(-Math.PI/6);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${Math.max(22,canvas.width/13)}px Arial`;ctx.fillStyle='rgba(255,255,255,.42)';ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;for(let y=-canvas.height;y<canvas.height*2;y+=150){for(let x=-canvas.width;x<canvas.width*2;x+=Math.max(230,canvas.width*.7)){ctx.strokeText('HEWERTON FOTOGRAFIA',x,y);ctx.fillText('HEWERTON FOTOGRAFIA',x,y)}}ctx.restore();return await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.78))}
+async function sendChunks(c,id,kind,blob,albumId,name,owner){const b64=await fileToBase64(blob),chunks=[];for(let i=0;i<b64.length;i+=CFG.chunkChars)chunks.push(b64.slice(i,i+CFG.chunkChars));
+  for(let i=0;i<chunks.length;i++)await pub(c,T('photos',id,kind,'chunk',String(i)),{data:chunks[i]});
+  await pub(c,T('photos',id,kind,'meta'),{id,album_id:albumId,name,owner,type:blob.type||'image/jpeg',chunks:chunks.length,bytes:blob.size,created_at:Date.now()})}
+async function upload(){const aid=$('albumSelect').value,owner=$('photoOwner').value.trim(),files=[...$('files').files];
+  if(!aid||!files.length)return toast('Escolha álbum e fotos.');if(!owner)return toast('Informe o nome de quem é a foto.');
+  try{for(let i=0;i<files.length;i++){const f=files[i];if(f.size>CFG.maxPhotoBytes)throw Error('Cada foto pode ter até 8 MB.');const id=uid();
+    await sendChunks(adminConn,id,'original',f,aid,f.name,owner);await sendChunks(adminConn,id,'preview',await watermarked(f),aid,f.name,owner);
+    $('uploadStatus').textContent=`${i+1} de ${files.length} fotografias enviadas`}
+    $('files').value='';toast('Fotografias adicionadas.')}catch(e){$('uploadStatus').textContent=e.message}}
+async function releasePhoto(id){try{const meta=photoMeta[id]?.originalMeta,got=originalParts[id]||{};
+  if(!meta||Object.keys(got).length<meta.chunks)return toast('Original ainda carregando, tente em instantes.');
+  for(let i=0;i<meta.chunks;i++)await pub(adminConn,T('downloads',id,'chunk',String(i)),{data:got[i]});
+  await pub(adminConn,T('downloads',id,'meta'),{id,album_id:meta.album_id,name:meta.name,owner:meta.owner,type:meta.type,chunks:meta.chunks,created_at:Date.now()});toast('Download liberado para esta fotografia.')}catch(e){toast(e.message)}}
+async function login(){const pass=$('adminPass').value;if(!pass)return toast('Digite a senha.');if(CFG.broker.includes('SEU-DOMINIO'))return toast('Configure CFG.broker no index.html.');
+  try{adminConn=await connectMqtt(CFG.photographerUser,pass,true);isAdmin=true;$('adminPass').value='';$('login').classList.add('hidden');$('adminContent').classList.remove('hidden');$('logout').classList.remove('hidden');renderAdmin();toast('Painel conectado.')}
+  catch(e){toast('Senha incorreta ou broker indisponível.')}}
+function logout(){if(adminConn)adminConn.end(true);adminConn=null;isAdmin=false;$('login').classList.remove('hidden');$('adminContent').classList.add('hidden');$('logout').classList.add('hidden')}
+function dynsec(cmd){return new Promise((res,rej)=>{pendingCtl={res,rej};setTimeout(()=>{if(pendingCtl){pendingCtl=null;rej(Error('Sem resposta do broker. O plugin Dynamic Security está ativo?'))}},8000);adminConn.publish(CTL,JSON.stringify({commands:[cmd]}),{qos:1})})}
+function ctlReply(m){const r=m.responses?.[0];if(!pendingCtl)return;r?.error?pendingCtl.rej(Error(r.error)):pendingCtl.res(r);pendingCtl=null}
+async function changePassword(){const n=$('newPass').value;if(n.length<CFG.minPass)return toast(`A senha precisa ter ao menos ${CFG.minPass} caracteres.`);if(n!==$('newPass2').value)return toast('As senhas não conferem.');
+  try{await dynsec({command:'setClientPassword',username:CFG.photographerUser,password:n});$('newPass').value=$('newPass2').value='';logout();toast('Senha alterada. Entre novamente com a nova senha.')}catch(e){toast(e.message)}}
+$('homeBtn').onclick=()=>view('home');$('adminBtn').onclick=()=>view('admin');$('back').onclick=()=>view('home');$('searchBtn').onclick=renderAlbums;$('search').oninput=renderAlbums;
+$('loginBtn').onclick=login;$('adminPass').onkeydown=e=>{if(e.key==='Enter')login()};$('logout').onclick=logout;$('createAlbum').onclick=createAlbum;$('upload').onclick=upload;$('sendSelection').onclick=sendSelection;$('changePass').onclick=changePassword;$('year').textContent=new Date().getFullYear();document.addEventListener('contextmenu',e=>{if(e.target.closest('.photo'))e.preventDefault()});
+if(CFG.broker.includes('SEU-DOMINIO')){$('albums').innerHTML='<div class="empty">Configure CFG.broker, CFG.publicUser e CFG.publicPass no index.html.</div>';setStatus(false)}
+else connectMqtt(CFG.publicUser,CFG.publicPass).then(c=>{conn=c}).catch(()=>{$('albums').innerHTML='<div class="empty">Galeria temporariamente indisponível.</div>'});
+</script></body></html>
