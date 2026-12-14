@@ -20,34 +20,34 @@
 <div id="login" class="panel" style="max-width:460px"><h3>Acesso do fotógrafo</h3><div class="field"><label>Senha</label><input id="adminPass" type="password" placeholder="Digite a senha" autocomplete="current-password"></div><button id="loginBtn" style="width:100%;margin-top:12px">Entrar</button></div>
 <div id="adminContent" class="hidden">
 <div class="panel"><h3>Novo álbum</h3><div class="formgrid"><div class="field"><label>Nome do álbum</label><input id="albumName" placeholder="Ex.: Ensaio família Silva"></div><div class="field"><label>Descrição</label><input id="albumDesc" placeholder="Data ou descrição"></div></div><button id="createAlbum" style="margin-top:12px">Criar álbum</button></div>
-<div class="panel"><h3>Álbuns (renomear)</h3><div id="albumAdmin"></div></div>
-<div class="panel"><h3>Enviar fotografias</h3><div class="formgrid"><div class="field"><label>Álbum</label><select id="albumSelect"></select></div><div class="field"><label>Nome de quem é a foto</label><input id="photoOwner" placeholder="Ex.: Maria Silva"></div></div><div class="field" style="margin-top:12px"><label>Arquivos de imagem (até 8 MB cada). Cada foto recebe um ID único automático.</label><input id="files" type="file" accept="image/*" multiple></div><button id="upload" style="margin-top:12px">Enviar com marca-d'água</button><div class="status" id="uploadStatus"></div></div>
+<div class="panel"><h3>Álbuns</h3><div id="albumAdmin"></div></div>
+<div class="panel"><h3>Enviar fotografias</h3><div class="formgrid"><div class="field"><label>Álbum</label><select id="albumSelect"></select></div><div class="field"><label>Nome de quem é a foto</label><input id="photoOwner" placeholder="Ex.: Maria Silva"></div></div><div class="field" style="margin-top:12px"><label>Fotografias</label><input id="files" type="file" accept="image/*" multiple></div><button id="upload" style="margin-top:12px">Enviar com marca-d'água</button><div class="status" id="uploadStatus"></div></div>
 <div class="panel"><h3>Fotografias, donos e liberações</h3><div id="photoAdmin"></div></div>
 <div class="panel"><h3>Solicitações dos clientes</h3><div id="selections"></div></div>
-<div class="panel"><h3>Alterar senha do painel</h3><div class="formgrid"><div class="field"><label>Nova senha (mín. 8 caracteres)</label><input id="newPass" type="password" autocomplete="new-password"></div><div class="field"><label>Repita a nova senha</label><input id="newPass2" type="password" autocomplete="new-password"></div></div><button id="changePass" style="margin-top:12px">Alterar senha</button><div class="status">Exige o plugin Dynamic Security no Mosquitto (veja o README).</div></div>
+<div class="panel"><h3>Alterar senha do painel</h3><div class="formgrid"><div class="field"><label>Nova senha (mín. 8 caracteres)</label><input id="newPass" type="password" autocomplete="new-password"></div><div class="field"><label>Repita a nova senha</label><input id="newPass2" type="password" autocomplete="new-password"></div></div><button id="changePass" style="margin-top:12px">Alterar senha</button></div>
 </div></section>
 </main><footer>© <span id="year"></span> Hewerton Fotografia</footer><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const CFG={
-  broker:"wss://SEU-DOMINIO:9001",
-  publicUser:"gallery_public",
-  publicPass:"SENHA_PUBLICA_LIMITADA",
+  broker:"wss://broker.emqx.io:8084/mqtt",
+  publicUser:"",
+  publicPass:"",
   photographerUser:"hewerton_photographer",
-  root:"hewerton/v2",
+  root:"hfoto-k7x2q9m4/v2",
   chunkChars:18000,
   maxPhotoBytes:8*1024*1024,
   minPass:8
 };
 const CTL='$CONTROL/dynamic-security/v1';
-let pendingCtl=null,conn=null,adminConn=null,isAdmin=false,albums={},photoMeta={},previewParts={},downloadParts={},originalParts={},photoUrls={},downloadUrls={},selections=[],activeAlbum=null,chosen=new Set();
+let passHash=null,pendingCtl=null,conn=null,adminConn=null,isAdmin=false,albums={},photoMeta={},previewParts={},downloadParts={},originalParts={},photoUrls={},downloadUrls={},selections=[],activeAlbum=null,chosen=new Set();
 const $=id=>document.getElementById(id),T=(...p)=>[CFG.root,...p].join('/'),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}
 function view(id){['home','gallery','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function setStatus(on){$('statusTxt').textContent=on?'Conectado':'Offline';document.querySelector('#status .dot').classList.toggle('on',on)}
 function connectMqtt(user,pass,adminMode=false){return new Promise((resolve,reject)=>{
-  const c=mqtt.connect(CFG.broker,{username:user,password:pass,clean:true,clientId:'hew_'+(adminMode?'admin':'public')+'_'+uid().slice(0,8),reconnectPeriod:adminMode?0:4000,connectTimeout:12000});
+  const c=mqtt.connect(CFG.broker,{username:user||undefined,password:pass||undefined,clean:true,clientId:'hew_'+(adminMode?'admin':'public')+'_'+uid().slice(0,8),reconnectPeriod:adminMode?0:4000,connectTimeout:12000});
   let ok=false;
   c.on('connect',()=>{
     if(!adminMode)setStatus(true);
@@ -68,6 +68,7 @@ function receive(t,m){const p=t.split('/'),kind=p[2],id=p[3],sub=p[4],part=p[5],
     else if(sub==='original'&&part==='meta')ph.originalMeta=m;
     else if(sub==='original'&&part==='chunk')(originalParts[id]??={})[idx]=m.data}
   else if(kind==='downloads'){downloadParts[id]??={};if(sub==='meta'){downloadParts[id].meta=m;buildDownload(id)}else if(sub==='chunk'){downloadParts[id][part]=m.data;buildDownload(id)}}
+  else if(kind==='config'){passHash=m.h}
   else if(kind==='selections'){if(!selections.some(x=>x.id===m.id)){selections.push(m);if(isAdmin)renderSelections()}}
 }
 function buildDataUrl(id,type){const meta=photoMeta[id]?.meta;if(!meta)return;const obj=previewParts[id]||{};let b='';for(let i=0;i<meta.chunks;i++){if(!obj[i])return;b+=obj[i]}photoUrls[id]=`data:${meta.type};base64,${b}`;if(activeAlbum===meta.album_id)renderPhotos();if(isAdmin)renderPhotoAdmin()}
@@ -77,7 +78,7 @@ function openAlbum(id){activeAlbum=id;chosen.clear();$('galleryName').textConten
 function renderPhotos(){const arr=Object.entries(photoMeta).filter(([id,p])=>p.album_id===activeAlbum&&photoUrls[id]);
   $('photos').innerHTML=arr.map(([id,p])=>`<article class="photo ${downloadUrls[id]?'free':''}">${downloadUrls[id]?'<span class="badge">Download liberado</span>':''}<img src="${photoUrls[id]}" alt="Prévia protegida" draggable="false"><div class="wm">HEWERTON FOTOGRAFIA</div><div class="own">${esc(p.meta?.owner||'Sem nome')}</div><div class="pid">ID: ${esc(id)}</div>${downloadUrls[id]?`<a class="download" download="${esc((p.meta?.owner||'foto').replace(/\s+/g,'-'))}-${esc(id.slice(0,8))}.jpg" href="${downloadUrls[id]}">Baixar foto</a>`:'<span class="download">Download não liberado</span>'}<div style="padding:0 10px 10px"><label style="font-size:12px"><input type="checkbox" data-choice="${esc(id)}" style="width:auto" ${chosen.has(id)?'checked':''}> Selecionar fotografia</label></div></article>`).join('')||'<div class="empty">Nenhuma fotografia disponível neste álbum.</div>';
   document.querySelectorAll('[data-choice]').forEach(c=>c.onchange=()=>{c.checked?chosen.add(c.dataset.choice):chosen.delete(c.dataset.choice);$('selectedCount').textContent=chosen.size+' selecionadas'})}
-async function sendSelection(){const name=$('clientName').value.trim();if(!name||!chosen.size)return toast('Informe seu nome e selecione fotos.');const s={id:uid(),album_id:activeAlbum,client:name,photo_ids:[...chosen],created_at:Date.now()};await pub(conn,T('selections',s.id),s,false);toast('Solicitação enviada.');chosen.clear();$('selectedCount').textContent='0 selecionadas';renderPhotos()}
+async function sendSelection(){const name=$('clientName').value.trim();if(!name||!chosen.size)return toast('Informe seu nome e selecione fotos.');const s={id:uid(),album_id:activeAlbum,client:name,photo_ids:[...chosen],created_at:Date.now()};await pub(conn,T('selections',s.id),s,true);toast('Solicitação enviada.');chosen.clear();$('selectedCount').textContent='0 selecionadas';renderPhotos()}
 function renderAdmin(){const a=Object.values(albums).filter(x=>!x.deleted),cur=$('albumSelect').value;
   $('albumSelect').innerHTML=a.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(albums[cur])$('albumSelect').value=cur;
   $('albumAdmin').innerHTML=a.map(x=>`<div class="albumrow"><input data-albumname="${esc(x.id)}" value="${esc(x.name)}"><button class="secondary fit" data-rename="${esc(x.id)}">Renomear</button></div>`).join('')||'<div class="empty">Nenhum álbum criado.</div>';
@@ -108,16 +109,17 @@ async function releasePhoto(id){try{const meta=photoMeta[id]?.originalMeta,got=o
   if(!meta||Object.keys(got).length<meta.chunks)return toast('Original ainda carregando, tente em instantes.');
   for(let i=0;i<meta.chunks;i++)await pub(adminConn,T('downloads',id,'chunk',String(i)),{data:got[i]});
   await pub(adminConn,T('downloads',id,'meta'),{id,album_id:meta.album_id,name:meta.name,owner:meta.owner,type:meta.type,chunks:meta.chunks,created_at:Date.now()});toast('Download liberado para esta fotografia.')}catch(e){toast(e.message)}}
-async function login(){const pass=$('adminPass').value;if(!pass)return toast('Digite a senha.');if(CFG.broker.includes('SEU-DOMINIO'))return toast('Configure CFG.broker no index.html.');
-  try{adminConn=await connectMqtt(CFG.photographerUser,pass,true);isAdmin=true;$('adminPass').value='';$('login').classList.add('hidden');$('adminContent').classList.remove('hidden');$('logout').classList.remove('hidden');renderAdmin();toast('Painel conectado.')}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(CFG.root+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function login(){const pass=$('adminPass').value;if(!pass)return toast('Digite a senha.');if(CFG.broker.includes('SEU-DOMINIO'))return toast('Servidor indisponível.');
+  try{const op=!CFG.publicUser;adminConn=await connectMqtt(op?undefined:CFG.photographerUser,op?undefined:pass,true);if(op){const h=await sha(pass);for(let i=0;i<27&&!passHash;i++)await new Promise(r=>setTimeout(r,150));if(passHash&&passHash!==h){adminConn.end(true);adminConn=null;return toast('Senha incorreta.')}if(!passHash){await pub(adminConn,T('config','pass'),{h});passHash=h;toast('Senha criada.')}}isAdmin=true;$('adminPass').value='';$('login').classList.add('hidden');$('adminContent').classList.remove('hidden');$('logout').classList.remove('hidden');renderAdmin();toast('Painel conectado.')}
   catch(e){toast('Senha incorreta ou broker indisponível.')}}
 function logout(){if(adminConn)adminConn.end(true);adminConn=null;isAdmin=false;$('login').classList.remove('hidden');$('adminContent').classList.add('hidden');$('logout').classList.add('hidden')}
-function dynsec(cmd){return new Promise((res,rej)=>{pendingCtl={res,rej};setTimeout(()=>{if(pendingCtl){pendingCtl=null;rej(Error('Sem resposta do broker. O plugin Dynamic Security está ativo?'))}},8000);adminConn.publish(CTL,JSON.stringify({commands:[cmd]}),{qos:1})})}
+function dynsec(cmd){return new Promise((res,rej)=>{pendingCtl={res,rej};setTimeout(()=>{if(pendingCtl){pendingCtl=null;rej(Error('Não foi possível alterar a senha.'))}},8000);adminConn.publish(CTL,JSON.stringify({commands:[cmd]}),{qos:1})})}
 function ctlReply(m){const r=m.responses?.[0];if(!pendingCtl)return;r?.error?pendingCtl.rej(Error(r.error)):pendingCtl.res(r);pendingCtl=null}
 async function changePassword(){const n=$('newPass').value;if(n.length<CFG.minPass)return toast(`A senha precisa ter ao menos ${CFG.minPass} caracteres.`);if(n!==$('newPass2').value)return toast('As senhas não conferem.');
-  try{await dynsec({command:'setClientPassword',username:CFG.photographerUser,password:n});$('newPass').value=$('newPass2').value='';logout();toast('Senha alterada. Entre novamente com a nova senha.')}catch(e){toast(e.message)}}
+  try{if(CFG.publicUser)await dynsec({command:'setClientPassword',username:CFG.photographerUser,password:n});else{const h=await sha(n);await pub(adminConn,T('config','pass'),{h});passHash=h}$('newPass').value=$('newPass2').value='';logout();toast('Senha alterada. Entre novamente com a nova senha.')}catch(e){toast(e.message)}}
 $('homeBtn').onclick=()=>view('home');$('adminBtn').onclick=()=>view('admin');$('back').onclick=()=>view('home');$('searchBtn').onclick=renderAlbums;$('search').oninput=renderAlbums;
 $('loginBtn').onclick=login;$('adminPass').onkeydown=e=>{if(e.key==='Enter')login()};$('logout').onclick=logout;$('createAlbum').onclick=createAlbum;$('upload').onclick=upload;$('sendSelection').onclick=sendSelection;$('changePass').onclick=changePassword;$('year').textContent=new Date().getFullYear();document.addEventListener('contextmenu',e=>{if(e.target.closest('.photo'))e.preventDefault()});
-if(CFG.broker.includes('SEU-DOMINIO')){$('albums').innerHTML='<div class="empty">Configure CFG.broker, CFG.publicUser e CFG.publicPass no index.html.</div>';setStatus(false)}
+if(CFG.broker.includes('SEU-DOMINIO')){$('albums').innerHTML='<div class="empty">Galeria temporariamente indisponível.</div>';setStatus(false)}
 else connectMqtt(CFG.publicUser,CFG.publicPass).then(c=>{conn=c}).catch(()=>{$('albums').innerHTML='<div class="empty">Galeria temporariamente indisponível.</div>'});
 </script></body></html>
