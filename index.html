@@ -1,184 +1,497 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050d1a"><title>Hewerton Fotografia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<title>Hewerton Fotografia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070f">
 <style>
-:root{--bg:#050d1a;--card:#0b1a2e;--line:#183253;--blue:#2f86e8;--blue2:#6db3ff;--text:#eef5ff;--muted:#8fa6c0;--green:#1f9d6b}
+:root{color-scheme:dark;--bg:#04070f;--s1:#0a1226;--s2:#101c3a;--ac:#4c8dff;--tx:#eef3ff;--mu:#8d9bbd;--bd:rgba(120,160,255,.15);--ok:#2fd08a;--er:#ff6b7a;--wa:#f5b942;
+--ac-soft:color-mix(in srgb,var(--ac) 18%,transparent);--ac-line:color-mix(in srgb,var(--ac) 45%,transparent)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(1100px 480px at 50% -120px,#13355f,transparent),var(--bg);color:var(--text);font:15px/1.5 'DM Sans',system-ui,sans-serif;min-height:100dvh}
-body.lock{overflow:hidden}
-button,input{font:inherit}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;transition:transform .12s,opacity .12s}
-button:active{transform:scale(.96)}button:disabled{opacity:.5}
-.secondary{background:#16304f;border:1px solid #2a4a70}.gbtn{background:var(--green)}.ghost{background:transparent;color:#c7d8ec}
-input{width:100%;background:#071426;border:1px solid #284668;border-radius:10px;padding:12px 14px;color:var(--text);outline:none}input:focus{border-color:var(--blue2)}
-.hidden{display:none!important}
-header{position:sticky;top:0;z-index:20;height:calc(62px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(16px,4vw) 0;display:flex;align-items:center;justify-content:space-between;background:#050d1aee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.09em;font-size:14px;cursor:pointer}.brand b{color:var(--blue2)}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#4aa4ff,#14519b);font-family:'Playfair Display',serif}
-.hr{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#c0485a;margin-right:6px}.dot.on{background:#3ecf8e}
-main{width:min(1180px,100% - 32px);margin:auto;padding:26px 0 120px}
-.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--blue2);font-weight:700;text-transform:uppercase}
-.hero{padding:36px 0 24px;max-width:700px}.hero h1{font:700 clamp(34px,7vw,60px)/1.06 'Playfair Display',serif;margin:12px 0}.hero h1 span{color:var(--blue2)}.muted,.hero p{color:var(--muted)}
-.search{margin-top:18px;max-width:520px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 14px}.head h2{font:600 26px 'Playfair Display',serif;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
-.album{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}.album:hover{transform:translateY(-3px);border-color:#2f5688}
-.cover{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#173e66,#091729);display:grid;place-items:center;color:#5e93cc;font-size:38px;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{padding:14px 16px}.info h3{margin:0 0 2px;font-size:17px}.info small{color:var(--muted)}
-.wm{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170'%3E%3Ctext x='130' y='90' fill='white' fill-opacity='.4' stroke='black' stroke-opacity='.25' stroke-width='.6' font-family='Arial' font-weight='700' font-size='15' letter-spacing='3' text-anchor='middle' transform='rotate(-25 130 85)'%3EHEWERTON FOTOGRAFIA%3C/text%3E%3C/svg%3E")}
-.photos,.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
-.ph{margin:0;cursor:pointer}.im{position:relative;aspect-ratio:1;overflow:hidden;background:#0a1830;border-radius:12px}.im img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.ph figcaption{display:flex;justify-content:space-between;gap:8px;padding:6px 2px;font-size:12px;color:var(--muted)}.ph figcaption b{color:var(--text)}.ph figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sk{width:100%;height:100%;background:linear-gradient(90deg,#0b1b2d,#16365a,#0b1b2d);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
-.badge{position:absolute;top:8px;left:8px;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
-.chk{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;border-radius:50%;background:#000a;border:2px solid #fff;color:transparent;font-size:16px}.chk.on{background:var(--blue);color:#fff}
-.empty{border:1px dashed #29415d;border-radius:14px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;gap:10px;align-items:center;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom));background:#08162af5;backdrop-filter:blur(12px);border-top:1px solid var(--line)}#bar.show{display:flex}#bar input{flex:1;min-width:0}#bar button{white-space:nowrap}
-#vw{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;height:100dvh}
-.vtop,.vbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#000c;color:#fff}.vtop{padding-top:max(12px,env(safe-area-inset-top))}.vbot{padding-bottom:max(12px,env(safe-area-inset-bottom))}.vbot div:first-child{display:flex;flex-direction:column}.vbot span{color:#aab9cc;font-size:13px}.vbot div:last-child{display:flex;gap:8px}
-.vtop button{padding:8px 13px;background:#ffffff1f}
-.vstage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.vimg{position:relative;display:flex;max-width:100%;max-height:100%}
-#vi{display:block;max-width:100vw;max-height:calc(100dvh - 130px);object-fit:contain;user-select:none;-webkit-touch-callout:none}#vi.soft{filter:blur(5px)}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border-radius:50%;background:#0009;font-size:26px;z-index:2}.nav.l{left:10px}.nav.r{right:10px}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:16px 0 20px}.tabs button{background:transparent;color:var(--muted);border-radius:8px 8px 0 0;white-space:nowrap}.tabs button.on{color:#fff;box-shadow:inset 0 -2px var(--blue2)}.tabs i{font-style:normal;background:var(--blue);border-radius:20px;padding:1px 7px;font-size:11px;margin-left:5px}.tabs i:empty{display:none}
-.panel{background:linear-gradient(160deg,#0d2037,#091729);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:180px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chip{background:#122a47;border:1px solid #284668;border-radius:30px;padding:8px 15px;white-space:nowrap}.chip.on{background:var(--blue);border-color:var(--blue)}
-.drop{display:block;border:2px dashed #2f5688;border-radius:14px;padding:26px 14px;text-align:center;color:var(--muted);cursor:pointer;margin-top:12px}.drop b{color:var(--text);display:block}.drop.over{border-color:var(--blue2);background:#0f2744}
-.prog{height:6px;background:#12243d;border-radius:4px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:0;background:var(--blue2);transition:width .2s}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.pc .im{border-radius:0}.pb{padding:10px;display:grid;gap:8px}.pb input,.pb button{padding:8px 10px}
-.req{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.req small{display:block;color:var(--muted)}.ids{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid #31587c;color:#a9d2ff;border-radius:30px;padding:2px 10px;font-size:12px}
-.loginbox{max-width:400px;margin:40px auto;text-align:center}.loginbox .mark{width:54px;height:54px;margin:0 auto 14px;font-size:24px}.loginbox input{margin:14px 0 10px;text-align:center}.loginbox button{width:100%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#6f88a5;font-size:12px}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;background:#153454;border:1px solid #37658f;padding:11px 18px;border-radius:12px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
-@media(max-width:640px){.two{grid-template-columns:1fr}.hero{padding-top:20px}.nav{width:38px;height:38px}#st{display:none}.head h2{font-size:22px}}
-</style></head><body>
-<header><div class="brand" id="brand"><span class="mark">H</span><span>HEWERTON <b>FOTOGRAFIA</b></span></div><div class="hr"><span class="dot" id="dot"></span><span class="muted" id="st"></span><button class="ghost" id="adminBtn">Fotógrafo</button></div></header>
-<main>
-<section id="home"><div class="hero"><div class="eyebrow">Fotografia profissional</div><h1>Suas memórias,<br><span>em cada detalhe.</span></h1><p>Encontre seu álbum, veja as fotos em tela cheia e escolha suas favoritas.</p><input class="search" id="search" type="search" placeholder="Buscar álbum pelo nome"></div><div class="head"><div><div class="eyebrow">Galeria</div><h2>Álbuns</h2></div><span class="muted" id="count"></span></div><div class="grid" id="albums"><div class="empty">Carregando…</div></div></section>
-<section id="gallery" class="hidden"><button class="secondary" id="back">← Álbuns</button><div class="head"><div><div class="eyebrow">Álbum</div><h2 id="galleryName"></h2></div><span class="muted" id="photoCount"></span></div><div class="photos" id="photos"></div></section>
-<section id="admin" class="hidden">
-<div id="login" class="panel loginbox"><div class="mark">H</div><h2 style="font-family:'Playfair Display',serif;margin:0">Área do fotógrafo</h2><input id="adminPass" type="password" placeholder="Senha" autocomplete="current-password"><button id="loginBtn">Entrar</button></div>
-<div id="adminContent" class="hidden">
-<div class="tabs"><button data-tab="fotos" class="on">Fotos</button><button data-tab="pedidos">Pedidos<i id="pc"></i></button><button data-tab="conta">Senha</button><button id="logout" class="ghost" style="margin-left:auto">Sair</button></div>
-<div id="t-fotos"><div class="panel"><div class="row"><input id="albumName" placeholder="Nome do novo álbum"><button id="createAlbum">Criar álbum</button></div></div><div class="chips" id="albumBar"></div>
-<div id="albumPanel" class="hidden"><div class="panel"><div class="row"><input id="albRename"><button class="secondary" id="albSave">Salvar nome</button></div><div class="two" style="margin-top:12px"><input id="photoOwner" placeholder="Nome de quem é (padrão: nome do álbum)"><span></span></div><label class="drop" id="drop"><input id="files" type="file" accept="image/*" multiple hidden><b>Toque para escolher as fotos</b>ou arraste para cá · até 8 MB cada · ID numérico automático</label><div class="prog"><i id="progBar"></i></div><div class="muted" id="uploadStatus" style="margin-top:6px"></div></div><div class="pgrid" id="photoAdmin"></div></div></div>
-<div id="t-pedidos" class="hidden panel"><div id="selections"></div></div>
-<div id="t-conta" class="hidden panel" style="max-width:480px"><h3 style="margin-top:0">Alterar senha</h3><input id="newPass" type="password" placeholder="Nova senha (mín. 8 caracteres)" autocomplete="new-password"><input id="newPass2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" style="margin-top:10px"><button id="changePass" style="margin-top:12px">Salvar nova senha</button></div>
-</div></section>
-</main>
-<div id="bar"><span id="selN" style="white-space:nowrap"></span><input id="clientName" placeholder="Seu nome"><button id="sendSelection">Solicitar</button></div>
-<div id="vw" class="hidden"><div class="vtop"><span id="vc"></span><div><button id="vfs">⛶</button> <button id="vx">✕</button></div></div><div class="vstage"><button class="nav l" id="vp">‹</button><div class="vimg"><img id="vi" alt="" draggable="false"><div class="wm"></div></div><button class="nav r" id="vn">›</button></div><div class="vbot"><div><b id="vid"></b><span id="vown"></span></div><div><button id="vsel" class="secondary"></button><button id="vdl" class="gbtn hidden">Baixar foto</button></div></div></div>
-<footer>© <span id="year"></span> Hewerton Fotografia</footer><div id="toast"></div>
-<link rel="preconnect" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%),radial-gradient(700px 500px at -10% 30%,color-mix(in srgb,var(--s2) 70%,transparent),transparent 60%),var(--bg);background-attachment:fixed;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--s1);padding:0 16px;min-height:44px;border-radius:14px;transition:.18s;font-weight:600}
+button:active{transform:scale(.97)}
+button.pri{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#000));border-color:transparent;color:#fff;box-shadow:0 6px 22px -6px var(--ac)}
+button.ghost{background:transparent}button.dan{color:var(--er);border-color:color-mix(in srgb,var(--er) 40%,transparent)}
+button:disabled{opacity:.45;pointer-events:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:.95rem;text-transform:uppercase}
+.logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),#000);border:1px solid var(--ac-line)}
+.logo svg{width:18px;height:18px}
+.st{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--mu)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--er);box-shadow:0 0 10px currentColor;color:var(--er)}.dot.on{background:var(--ok);color:var(--ok)}.dot.cn{background:var(--wa);color:var(--wa);animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.3}}
+main{max-width:1100px;margin:0 auto;padding:18px 14px calc(150px + env(safe-area-inset-bottom,0px))}
+.hero{padding:28px 8px 22px;text-align:center}
+.hero h1{margin:0;font-size:clamp(2rem,9vw,3.4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--ac) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px auto 0;color:var(--mu);max-width:480px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:.78rem;padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--s1);color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}}
+.card{position:relative;border-radius:18px;overflow:hidden;background:var(--s1);border:1px solid var(--bd);}
+.card.an{animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 12px 30px -12px var(--ac)}
+.ph{position:relative;aspect-ratio:4/5;background:var(--s2);overflow:hidden;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.05)}
+.ph::after{content:"HEWERTON";position:absolute;inset:0;display:grid;place-items:center;font:800 1.1rem sans-serif;letter-spacing:.4em;color:rgba(255,255,255,.28);transform:rotate(-24deg);text-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
+.ph::before{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:1;pointer-events:none}
+.bid{position:absolute;top:8px;left:8px;z-index:2;font:700 .72rem ui-monospace,monospace;padding:4px 9px;border-radius:99px;background:rgba(4,7,15,.7);backdrop-filter:blur(8px);border:1px solid var(--bd)}
+.ck{position:absolute;top:4px;right:4px;z-index:2;width:44px;height:44px;background-clip:content-box;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;padding:0;min-height:0}
+.ck i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(4,7,15,.7);border:1.5px solid rgba(255,255,255,.5)}
+.sel .ck i{background:var(--ac);border-color:var(--ac)}
+.ck svg{width:16px;height:16px;opacity:0}.sel .ck svg{opacity:1}
+.bp{position:absolute;left:10px;bottom:8px;z-index:2;font-weight:800;font-size:1.05rem;text-shadow:0 2px 8px #000}
+.empty{text-align:center;color:var(--mu);padding:60px 16px}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--bd)}
+nav.bot button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-size:.72rem;color:var(--mu);padding:6px 0;position:relative}
+nav.bot button svg{width:24px;height:24px}
+nav.bot button.on{color:var(--ac)}
+.bdg{position:absolute;top:0;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:99px;background:var(--er);color:#fff;font-size:.68rem;display:grid;place-items:center;padding:0 5px}
+.cart{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:20px;background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid var(--ac-line);box-shadow:0 14px 40px -10px #000;max-width:620px;margin:0 auto}
+.cart b{font-size:1.1rem}.cart small{display:block;color:var(--mu)}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--bd);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:up .28s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.ov{align-items:center}.box{border-radius:26px}}
+.box h2{margin:0 0 4px;font-size:1.3rem}
+label{display:block;margin:14px 0 6px;color:var(--mu);font-size:.82rem;font-weight:600}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=url]{width:100%;min-height:48px;padding:0 14px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);outline:0;font-size:16px}
+input:focus{border-color:var(--ac)}
+input[type=color]{width:100%;height:48px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);padding:4px}
+textarea{width:100%;height:100px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);font:12px ui-monospace,monospace;resize:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row>*{flex:1}
+.note{color:var(--mu);font-size:.85rem;margin:6px 0 0}.err{color:var(--er);font-size:.85rem;min-height:1.2em;margin-top:8px}
+.item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.item img{width:54px;height:54px;border-radius:12px;object-fit:cover}.item div{flex:1}.item button{min-height:36px;padding:0 12px}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-top:14px}
+.ord{background:linear-gradient(180deg,var(--s1),transparent);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px}
+.ord h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:var(--ok);background:rgba(47,208,138,.1)}.tag.pe{color:var(--wa);border-color:var(--wa);background:rgba(245,185,66,.1)}
+.thumbs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}.thumbs img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}.tabs button{flex:none;min-height:40px}
+.tabs button.on{background:var(--ac-soft);border-color:var(--ac);color:#fff}
+.pane{background:linear-gradient(180deg,var(--s1),transparent);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px}
+.pane h3{margin:0 0 4px}
+.mini{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:8px;align-items:center}
+.mini input{min-height:40px;padding:0 8px}.mini button{min-height:40px;padding:0 10px}
+.pre{display:flex;gap:8px;flex-wrap:wrap}.pre button{display:flex;align-items:center;gap:8px;min-height:44px}
+.pre button.on{border-color:var(--ac);background:var(--ac-soft)}.sw{width:18px;height:18px;border-radius:50%;border:1px solid #fff4}
+.lb{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+.lb .im{flex:1;min-height:0;display:grid;place-items:center;padding:56px 10px 10px;position:relative}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;pointer-events:none;user-select:none}
+.lb .im::after{content:"HEWERTON";position:absolute;font:800 1.6rem sans-serif;letter-spacing:.4em;color:rgba(255,255,255,.2);transform:rotate(-24deg);pointer-events:none}
+.lb .x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:3;width:44px;padding:0;border-radius:50%}
+.lb .ft{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:var(--s1);border-top:1px solid var(--bd)}
+.lb .ft .in{flex:1}.lb .nv{width:44px;padding:0}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--s2);border:1px solid var(--ac-line);padding:10px 18px;border-radius:99px;font-size:.9rem;box-shadow:0 10px 30px #000a;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.qr{display:block;margin:12px auto;width:200px;height:200px;image-rendering:pixelated;border-radius:14px;background:#fff;padding:8px}
+.pw{max-width:380px;margin:30px auto;text-align:center}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><span id="brand">Hewerton</span></div>
+  <div class="st"><span class="dot cn" id="dot"></span><span id="stx">conectando</span></div>
+</header>
+<main id="app"></main>
+<div id="cart"></div>
+<nav class="bot" id="nav"></nav>
+<div id="modal"></div><div id="lb"></div><div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-const CFG={broker:"wss://broker.emqx.io:8084/mqtt",publicUser:"",publicPass:"",photographerUser:"hewerton_photographer",root:"hfoto-k7x2q9m4/v2",chunkChars:18000,maxPhotoBytes:8*1024*1024,minPass:8};
-const CTL='$CONTROL/dynamic-security/v1';
-let conn=null,adminConn=null,isAdmin=false,pendingCtl=null,passHash=null,tm=0,cur='home',activeAlbum=null,adminAlbum=null,vi=0,list=[],lastId=1000;
-const albums={},photoMeta={},pm={thumb:{},preview:{}},parts={thumb:{},preview:{},original:{}},urls={thumb:{},preview:{}},released={},downloadParts={},selections=[],chosen=new Set(),asked=new Set(),wanted=new Set(),busy=new Set(),fetching=new Set(),relPending=new Set();
-const $=id=>document.getElementById(id),T=(...p)=>[CFG.root,...p].join('/'),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
-const idb=new Promise(r=>{try{const q=indexedDB.open('hfoto2:'+CFG.root,1);q.onupgradeneeded=()=>['albums','photos','img'].forEach(n=>q.result.createObjectStore(n));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
-const dbPut=async(st,k,v)=>{try{const d=await idb;if(d)d.transaction(st,'readwrite').objectStore(st).put(v,k)}catch(e){}};
-const dbDel=async(st,k)=>{try{const d=await idb;if(d)d.transaction(st,'readwrite').objectStore(st).delete(k)}catch(e){}};
-const dbAll=async st=>{try{const d=await idb;if(!d)return[];return await new Promise(r=>{const o=d.transaction(st).objectStore(st),k=o.getAllKeys(),v=o.getAll();v.onsuccess=()=>r(k.result.map((x,i)=>[x,v.result[i]]));v.onerror=()=>r([])})}catch(e){return[]}};
-const sc=()=>adminConn||conn,thumbUrl=id=>urls.thumb[id]||urls.preview[id];
-function pub(c,t,obj,retain=true){return new Promise((res,rej)=>c.publish(t,JSON.stringify(obj),{qos:1,retain},e=>e?rej(e):res()))}
-const pubMany=async(c,l,n=8)=>{for(let i=0;i<l.length;i+=n)await Promise.all(l.slice(i,i+n).map(([t,o])=>pub(c,t,o)))};
-function setStatus(on){$('dot').classList.toggle('on',on);$('st').textContent=on?'Online':'Offline'}
-function connectMqtt(user,pass,adminMode=false){return new Promise((resolve,reject)=>{
-  const c=mqtt.connect(CFG.broker,{username:user||undefined,password:pass||undefined,clean:true,clientId:'hew_'+(adminMode?'a':'p')+'_'+uid().slice(0,8),reconnectPeriod:adminMode?0:4000,connectTimeout:12000});
-  let ok=false;if(!adminMode)conn=c;
-  c.on('connect',()=>{if(!adminMode)setStatus(true);asked.clear();
-    c.subscribe(adminMode?[T('albums','+'),T('photos','+','preview','meta'),T('photos','+','thumb','meta'),T('photos','+','original','meta'),T('downloads','+','meta'),T('selections','+'),T('config','pass'),CTL+'/response']:[T('albums','+'),T('photos','+','preview','meta'),T('photos','+','thumb','meta'),T('downloads','+','meta')],{qos:1});
-    wanted.forEach(a=>wantAlbum(a,c));if(!ok){ok=true;resolve(c)}});
-  c.on('message',(topic,p)=>{try{if(topic.startsWith('$CONTROL')){ctlReply(JSON.parse(p.toString()));return}receive(topic,JSON.parse(p.toString()))}catch(e){}});
-  c.on('close',()=>{if(!adminMode)setStatus(false)});
-  c.on('error',e=>{if(!ok){c.end(true);reject(e)}})})}
-function receive(t,m){const p=t.split('/'),k=p[2],id=p[3],sub=p[4],part=p[5],idx=p[6];
-  if(k==='albums'){if(m.deleted){delete albums[id];dbDel('albums',id)}else{albums[id]=m;dbPut('albums',id,m)}sched()}
-  else if(k==='photos'){const ph=photoMeta[id]??={};
-    if(part==='meta'){if(sub==='original')ph.originalMeta=m;else{pm[sub][id]=m;if(sub==='preview'){ph.meta=m;ph.album_id=m.album_id;dbPut('photos',id,m);if(wanted.has(m.album_id))wantOne(id)}build(sub,id);sched()}}
-    else if(part==='chunk'){(parts[sub][id]??={})[idx]=m.data;sub==='original'?checkOriginal(id):build(sub,id)}}
-  else if(k==='downloads'){if(sub==='meta'){released[id]=m;sched()}else if(sub==='chunk'){(downloadParts[id]??={})[part]=m.data;buildDownload(id)}}
-  else if(k==='config'){passHash=m.h}
-  else if(k==='selections'){if(!selections.some(x=>x.id===m.id)){selections.push(m);if(isAdmin)renderSelections()}}
+/* =====================================================================
+   CONFIGURAÇÃO DO SERVIDOR MQTT  (mude aqui se tiver um broker próprio)
+   - url: WebSocket seguro do broker (wss://...)
+   - prefix: nome único dos tópicos do site. TROQUE por algo seu e difícil
+     de adivinhar, pois brokers públicos são abertos a todos.
+   ===================================================================== */
+const MQTT = {
+  url: 'wss://broker.emqx.io:8084/mqtt',
+  username: '',
+  password: '',
+  prefix: 'hewerton-fotografia-7q3k9x'
+};
+const ADMIN_PASS_PADRAO = '1204';
+
+const P = MQTT.prefix;
+const T = {
+  cfg: P + '/config',
+  photos: P + '/photos/',
+  full: P + '/full/',
+  order: (ph, id) => `${P}/orders/${ph}/${id}`,
+  appr: (ph, id) => `${P}/approvals/${ph}/${id}`
+};
+const PRESETS = [
+  {n:'Azul noite', bg:'#04070f', s1:'#0a1226', s2:'#101c3a', ac:'#4c8dff'},
+  {n:'Meia-noite', bg:'#000000', s1:'#070b18', s2:'#0d1530', ac:'#6aa8ff'},
+  {n:'Oceano',     bg:'#030a14', s1:'#08182b', s2:'#0d2542', ac:'#2dd4ff'},
+  {n:'Safira',     bg:'#05050f', s1:'#0c0f2a', s2:'#151a45', ac:'#8b9bff'}
+];
+const DEF = {name:'Hewerton', tagline:'Fotografias autorais. Escolha, pague com Pix e baixe em alta resolução.', theme:0, accent:'', pixKey:'', pixName:'Hewerton', pixCity:'Natal', price:50, wa:'', pwHash:''};
+
+const $ = s => document.querySelector(s);
+function h(tag, a, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (a||{})) { const v = a[k];
+    if (k==='class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v); }
+  kids.flat(9).forEach(c => { if (c!=null && c!==false) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
 }
-function sched(){if(tm)return;tm=setTimeout(()=>{tm=0;if(cur==='home')renderAlbums();else if(cur==='gallery'){renderGallery();if(!$('vw').classList.contains('hidden'))showV()}else if(isAdmin&&!document.activeElement?.matches('input'))renderAdmin()},120)}
-function wantOne(id,c=sc()){const m=photoMeta[id]?.meta;if(!c||!m)return;const k=m.thumb?'thumb':'preview';if(urls[k][id]||asked.has(k+id))return;asked.add(k+id);c.subscribe(T('photos',id,k,'chunk','+'),{qos:1})}
-function wantFull(id,c=sc()){if(!c||urls.preview[id]||asked.has('preview'+id))return;asked.add('preview'+id);c.subscribe(T('photos',id,'preview','chunk','+'),{qos:1})}
-function wantAlbum(a,c=sc()){wanted.add(a);for(const id in photoMeta)if(photoMeta[id].album_id===a)wantOne(id,c)}
-const albumPhotos=a=>Object.entries(photoMeta).filter(([i,p])=>p.album_id===a&&p.meta).sort((x,y)=>(x[1].meta.created_at||0)-(y[1].meta.created_at||0));
-const imgHtml=id=>`<img src="${thumbUrl(id)}" alt="" loading="lazy" decoding="async" draggable="false">`;
-function build(k,id){const m=pm[k]?.[id],o=parts[k][id];if(!m||!o||urls[k][id]||busy.has(k+id)||Object.keys(o).length<m.chunks)return;let b='';for(let i=0;i<m.chunks;i++){if(!o[i])return;b+=o[i]}busy.add(k+id);
-  fetch('data:'+m.type+';base64,'+b).then(r=>r.blob()).then(bl=>{urls[k][id]=URL.createObjectURL(bl);dbPut('img',k[0]+id,bl);delete parts[k][id];busy.delete(k+id);
-    document.querySelectorAll('[data-p="'+id+'"] .sk').forEach(e=>e.outerHTML=imgHtml(id));if(cur==='home')sched();if(!$('vw').classList.contains('hidden')&&list[vi]===id)showV()})}
-function getDownload(id){const c=sc();if(fetching.has(id)||!c)return;fetching.add(id);toast('Preparando download…');showV();c.unsubscribe(T('downloads',id,'chunk','+'));c.subscribe(T('downloads',id,'chunk','+'),{qos:1})}
-function buildDownload(id){const m=released[id],o=downloadParts[id];if(!m||!o||!fetching.has(id)||Object.keys(o).length<m.chunks)return;let b='';for(let i=0;i<m.chunks;i++){if(!o[i])return;b+=o[i]}fetching.delete(id);delete downloadParts[id];
-  fetch('data:'+m.type+';base64,'+b).then(r=>r.blob()).then(bl=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=(m.owner||'foto').replace(/\s+/g,'-')+'-'+id+'.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);sc()?.unsubscribe(T('downloads',id,'chunk','+'));showV();toast('Download iniciado.')})}
-function view(id){cur=id;['home','gallery','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id));updBar();scrollTo(0,0);if(id==='home')renderAlbums();if(id==='admin'&&isAdmin)renderAdmin()}
-function renderAlbums(){const q=$('search').value.toLocaleLowerCase('pt-BR'),a=Object.values(albums).filter(x=>x.name.toLocaleLowerCase('pt-BR').includes(q)).sort((x,y)=>(y.created_at||0)-(x.created_at||0));$('count').textContent=a.length+' álbum(ns)';
-  $('albums').innerHTML=a.map(x=>{const ph=albumPhotos(x.id),f=ph[0];if(f)wantOne(f[0]);const u=f&&thumbUrl(f[0]);return`<article class="album" data-id="${esc(x.id)}"><div class="cover">${u?`<img src="${u}" alt="" loading="lazy" decoding="async">`:'▧'}<div class="wm"></div></div><div class="info"><h3>${esc(x.name)}</h3><small>${ph.length} foto(s)</small></div></article>`}).join('')||'<div class="empty">Nenhum álbum disponível.</div>'}
-function openAlbum(id){activeAlbum=id;chosen.clear();$('galleryName').textContent=albums[id].name;view('gallery');wantAlbum(id);renderGallery()}
-function renderGallery(){const ph=albumPhotos(activeAlbum);$('photoCount').textContent=ph.length+' foto(s)';
-  $('photos').innerHTML=ph.map(([id,p],i)=>`<figure class="ph" data-i="${i}" data-p="${id}"><div class="im">${thumbUrl(id)?imgHtml(id):'<div class="sk"></div>'}<div class="wm"></div>${released[id]?'<span class="badge">Liberada</span>':''}<button class="chk ${chosen.has(id)?'on':''}" data-c="${id}" aria-label="Selecionar">✓</button></div><figcaption><b>Nº ${esc(id)}</b><span>${esc(p.meta.owner||'')}</span></figcaption></figure>`).join('')||'<div class="empty">Nenhuma fotografia neste álbum.</div>';updBar()}
-function updBar(){$('bar').classList.toggle('show',cur==='gallery'&&chosen.size>0);$('selN').textContent=chosen.size+(chosen.size===1?' foto':' fotos')}
-function toggle(id){chosen.has(id)?chosen.delete(id):chosen.add(id);document.querySelectorAll('[data-c="'+id+'"]').forEach(b=>b.classList.toggle('on',chosen.has(id)));updBar();showV()}
-function openViewer(i){list=albumPhotos(activeAlbum).map(x=>x[0]);vi=i;$('vw').classList.remove('hidden');document.body.classList.add('lock');showV()}
-function closeV(){$('vw').classList.add('hidden');document.body.classList.remove('lock');if(document.fullscreenElement)document.exitFullscreen()}
-function showV(){if($('vw').classList.contains('hidden'))return;const id=list[vi];if(!id)return;wantFull(id);const f=urls.preview[id];$('vi').src=f||thumbUrl(id)||'';$('vi').classList.toggle('soft',!f);$('vc').textContent=(vi+1)+' / '+list.length;$('vid').textContent='Nº '+id;$('vown').textContent=photoMeta[id]?.meta?.owner||'';$('vsel').textContent=chosen.has(id)?'✓ Selecionada':'Selecionar';$('vsel').className=chosen.has(id)?'gbtn':'secondary';const d=$('vdl');d.classList.toggle('hidden',!released[id]);d.textContent=fetching.has(id)?'Preparando…':'Baixar foto';if(list[vi+1])wantFull(list[vi+1])}
-const step=d=>{vi=(vi+d+list.length)%list.length;showV()};
-async function sendSelection(){const name=$('clientName').value.trim();if(!name)return toast('Digite seu nome.');if(!chosen.size||!conn)return;const s={id:uid(),album_id:activeAlbum,client:name,photo_ids:[...chosen],created_at:Date.now()};try{await pub(conn,T('selections',s.id),s,true);toast('Pedido enviado.');chosen.clear();renderGallery()}catch(e){toast('Não foi possível enviar.')}}
-function renderAdmin(){const a=Object.values(albums).sort((x,y)=>(y.created_at||0)-(x.created_at||0));if(!albums[adminAlbum])adminAlbum=a[0]?.id||null;
-  $('albumBar').innerHTML=a.map(x=>`<button class="chip ${x.id===adminAlbum?'on':''}" data-a="${esc(x.id)}">${esc(x.name)}</button>`).join('');$('albumPanel').classList.toggle('hidden',!adminAlbum);
-  if(adminAlbum){wantAlbum(adminAlbum);if(document.activeElement!==$('albRename'))$('albRename').value=albums[adminAlbum].name;
-    $('photoAdmin').innerHTML=albumPhotos(adminAlbum).map(([id,p])=>`<div class="pc" data-p="${id}"><div class="im">${thumbUrl(id)?imgHtml(id):'<div class="sk"></div>'}<div class="wm"></div></div><div class="pb"><b>Nº ${esc(id)}</b><input data-owner="${id}" value="${esc(p.meta.owner||'')}" placeholder="Nome de quem é"><button class="${released[id]?'gbtn':'secondary'}" data-release="${id}">${released[id]?'Liberada ✓':'Liberar download'}</button></div></div>`).join('')||'<div class="empty">Nenhuma foto neste álbum.</div>'}
-  renderSelections()}
-function renderSelections(){const s=[...selections].sort((a,b)=>b.created_at-a.created_at);$('pc').textContent=s.length||'';$('selections').innerHTML=s.map(x=>`<div class="req"><div><b>${esc(x.client)}</b><small>${esc(albums[x.album_id]?.name||'Álbum')} · ${new Date(x.created_at).toLocaleString('pt-BR')}</small></div><div class="ids">${x.photo_ids.map(i=>`<span class="pill">Nº ${esc(i)}</span>`).join('')}</div></div>`).join('')||'<div class="empty" style="border:0">Nenhum pedido recebido.</div>'}
-function fileToBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
-async function render(file,w,q){const bm=await createImageBitmap(file),k=Math.min(1,w/bm.width),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const x=cv.getContext('2d');x.drawImage(bm,0,0,cv.width,cv.height);x.save();x.translate(cv.width/2,cv.height/2);x.rotate(-Math.PI/6);x.textAlign='center';x.textBaseline='middle';const fs=Math.max(18,cv.width/14);x.font=`700 ${fs}px Arial`;x.fillStyle='rgba(255,255,255,.42)';x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=2;for(let y=-cv.height;y<cv.height;y+=fs*3.2)for(let xx=-cv.width;xx<cv.width;xx+=fs*14){x.strokeText('HEWERTON FOTOGRAFIA',xx,y);x.fillText('HEWERTON FOTOGRAFIA',xx,y)}x.restore();return new Promise(r=>cv.toBlob(r,'image/jpeg',q))}
-async function sendKind(id,kind,blob,extra){const b64=await fileToBase64(blob),l=[];for(let i=0,n=0;i<b64.length;i+=CFG.chunkChars,n++)l.push([T('photos',id,kind,'chunk',String(n)),{data:b64.slice(i,i+CFG.chunkChars)}]);await pubMany(adminConn,l);await pub(adminConn,T('photos',id,kind,'meta'),{id,type:blob.type||'image/jpeg',chunks:l.length,bytes:blob.size,...extra})}
-function nextId(){lastId=Math.max(lastId,...Object.keys(photoMeta).map(Number).filter(n=>n>0&&n<1e9))+1;return String(lastId)}
-async function upload(fl){const files=[...fl].filter(f=>f.type.startsWith('image/')),aid=adminAlbum;if(!aid||!files.length)return;const owner=$('photoOwner').value.trim()||albums[aid].name;$('progBar').style.width='0';
-  try{for(let i=0;i<files.length;i++){const f=files[i];if(f.size>CFG.maxPhotoBytes)throw Error('Cada foto pode ter até 8 MB.');const id=nextId(),ex={album_id:aid,name:f.name,owner,thumb:true,created_at:Date.now()};photoMeta[id]??={};
-    await Promise.all([sendKind(id,'original',f,ex),render(f,480,.7).then(b=>sendKind(id,'thumb',b,ex)),render(f,1100,.72).then(b=>sendKind(id,'preview',b,ex))]);
-    $('progBar').style.width=(i+1)/files.length*100+'%';$('uploadStatus').textContent=`${i+1} de ${files.length} enviadas`}toast('Fotos enviadas.')}catch(e){$('uploadStatus').textContent=e.message}$('files').value=''}
-async function createAlbum(){const name=$('albumName').value.trim();if(!name)return toast('Digite o nome do álbum.');const id=uid();await pub(adminConn,T('albums',id),{id,name,created_at:Date.now()});adminAlbum=id;$('albumName').value='';toast('Álbum criado.')}
-async function renameAlbum(){const name=$('albRename').value.trim();if(!name||!adminAlbum)return toast('Digite o nome.');await pub(adminConn,T('albums',adminAlbum),{...albums[adminAlbum],name});toast('Nome salvo.')}
-async function saveOwner(id,owner){try{const p=photoMeta[id];if(p.meta)await pub(adminConn,T('photos',id,'preview','meta'),{...p.meta,owner});if(p.originalMeta)await pub(adminConn,T('photos',id,'original','meta'),{...p.originalMeta,owner});if(released[id])await pub(adminConn,T('downloads',id,'meta'),{...released[id],owner});toast('Nome salvo.')}catch(e){toast(e.message)}}
-async function releasePhoto(id){if(released[id])return;if(!photoMeta[id]?.originalMeta)return toast('Original indisponível, tente em instantes.');toast('Liberando…');relPending.add(id);adminConn.subscribe(T('photos',id,'original','chunk','+'),{qos:1});checkOriginal(id)}
-function checkOriginal(id){if(!relPending.has(id))return;const m=photoMeta[id]?.originalMeta,g=parts.original[id]||{};if(!m||Object.keys(g).length<m.chunks)return;relPending.delete(id);publishRelease(id,m,g)}
-async function publishRelease(id,m,g){try{const l=[];for(let i=0;i<m.chunks;i++)l.push([T('downloads',id,'chunk',String(i)),{data:g[i]}]);await pubMany(adminConn,l);await pub(adminConn,T('downloads',id,'meta'),{id,album_id:m.album_id,name:m.name,owner:m.owner,type:m.type,chunks:m.chunks,created_at:Date.now()});adminConn.unsubscribe(T('photos',id,'original','chunk','+'));delete parts.original[id];toast('Download liberado.')}catch(e){toast(e.message)}}
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(CFG.root+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function login(){const pass=$('adminPass').value;if(!pass)return toast('Digite a senha.');
-  try{const op=!CFG.publicUser;adminConn=await connectMqtt(op?undefined:CFG.photographerUser,op?undefined:pass,true);if(op){const h=await sha(pass);for(let i=0;i<27&&!passHash;i++)await new Promise(r=>setTimeout(r,150));if(passHash&&passHash!==h){adminConn.end(true);adminConn=null;return toast('Senha incorreta.')}if(!passHash){await pub(adminConn,T('config','pass'),{h});passHash=h;toast('Senha criada.')}}
-    isAdmin=true;$('adminPass').value='';$('login').classList.add('hidden');$('adminContent').classList.remove('hidden');renderAdmin()}catch(e){toast('Senha incorreta ou servidor indisponível.')}}
-function logout(){if(adminConn)adminConn.end(true);adminConn=null;isAdmin=false;$('login').classList.remove('hidden');$('adminContent').classList.add('hidden')}
-function dynsec(cmd){return new Promise((res,rej)=>{pendingCtl={res,rej};setTimeout(()=>{if(pendingCtl){pendingCtl=null;rej(Error('Não foi possível alterar a senha.'))}},8000);adminConn.publish(CTL,JSON.stringify({commands:[cmd]}),{qos:1})})}
-function ctlReply(m){const r=m.responses?.[0];if(!pendingCtl)return;r?.error?pendingCtl.rej(Error(r.error)):pendingCtl.res(r);pendingCtl=null}
-async function changePassword(){const n=$('newPass').value;if(n.length<CFG.minPass)return toast(`A senha precisa ter ao menos ${CFG.minPass} caracteres.`);if(n!==$('newPass2').value)return toast('As senhas não conferem.');
-  try{if(CFG.publicUser)await dynsec({command:'setClientPassword',username:CFG.photographerUser,password:n});else{const h=await sha(n);await pub(adminConn,T('config','pass'),{h});passHash=h}$('newPass').value=$('newPass2').value='';logout();toast('Senha alterada. Entre novamente.')}catch(e){toast(e.message)}}
-$('brand').onclick=$('back').onclick=()=>view('home');$('adminBtn').onclick=()=>view('admin');$('search').oninput=renderAlbums;
-$('albums').onclick=e=>{const a=e.target.closest('.album');if(a)openAlbum(a.dataset.id)};
-$('photos').onclick=e=>{const c=e.target.closest('[data-c]');if(c)return toggle(c.dataset.c);const f=e.target.closest('.ph');if(f)openViewer(+f.dataset.i)};
-$('sendSelection').onclick=sendSelection;$('vx').onclick=closeV;$('vp').onclick=()=>step(-1);$('vn').onclick=()=>step(1);$('vsel').onclick=()=>toggle(list[vi]);$('vdl').onclick=()=>getDownload(list[vi]);
-$('vfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('vw').requestFullscreen?.();
-let tx=0;$('vw').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('vw').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
-document.addEventListener('keydown',e=>{if($('vw').classList.contains('hidden'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-document.addEventListener('contextmenu',e=>{if(e.target.closest('.ph,#vw,.cover,.pc'))e.preventDefault()});
-$('loginBtn').onclick=login;$('adminPass').onkeydown=e=>{if(e.key==='Enter')login()};$('logout').onclick=logout;$('createAlbum').onclick=createAlbum;$('albSave').onclick=renameAlbum;$('changePass').onclick=changePassword;
-$('albumBar').onclick=e=>{const b=e.target.closest('[data-a]');if(b){adminAlbum=b.dataset.a;renderAdmin()}};
-$('photoAdmin').onclick=e=>{const b=e.target.closest('[data-release]');if(b)releasePhoto(b.dataset.release)};
-$('photoAdmin').onchange=e=>{if(e.target.dataset.owner)saveOwner(e.target.dataset.owner,e.target.value.trim())};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));['fotos','pedidos','conta'].forEach(n=>$('t-'+n).classList.toggle('hidden',n!==b.dataset.tab))});
-const dz=$('drop');['dragover','dragenter'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>upload(e.dataTransfer.files));$('files').onchange=e=>upload(e.target.files);
-$('year').textContent=new Date().getFullYear();
-(async()=>{for(const[k,v]of await dbAll('albums'))albums[k]??=v;for(const[k,v]of await dbAll('photos'))photoMeta[k]??={meta:v,album_id:v.album_id};for(const[k,v]of await dbAll('img'))urls[k[0]==='t'?'thumb':'preview'][k.slice(1)]??=URL.createObjectURL(v);sched()})();
-connectMqtt(CFG.publicUser,CFG.publicPass).catch(()=>{$('albums').innerHTML='<div class="empty">Galeria temporariamente indisponível.</div>'});
-</script></body></html>
+const IC = {
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 016 0"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const ico = k => { const s = document.createElement('span'); s.style.display='contents'; s.innerHTML = IC[k]; return s; };
+const waNum = n => { n = String(n||'').replace(/\D/g,''); return n.length<=11 ? '55'+n : n; };
+const money = n => Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2800); }
+
+/* ---------- Estado ---------- */
+const S = { photos:new Map(), full:new Map(), orders:new Map(), appr:new Set(), cfg:{...DEF}, tab:'gal', aTab:'fotos', sel:new Set(), admin:false, st:'cn', synced:false, up:'' };
+let me = null; try { me = JSON.parse(localStorage.getItem('hw_me')||'null'); } catch(e){}
+try { S.admin = sessionStorage.getItem('hw_adm')==='1'; } catch(e){}
+const sorted = () => [...S.photos.values()].sort((a,b)=>a.id.localeCompare(b.id));
+
+/* ---------- mqtt.js: barramento único de comunicação ---------- */
+const bus = {
+  c:null, active:new Set(),
+  connect(){
+    const o = {clientId:'hw_'+Math.random().toString(16).slice(2,10), reconnectPeriod:3000, connectTimeout:15000, clean:true, keepalive:30};
+    if (MQTT.username) { o.username = MQTT.username; o.password = MQTT.password; }
+    this.c = mqtt.connect(MQTT.url, o);
+    this.c.on('connect', () => { this.active.clear(); setSt('on'); syncSubs(); setTimeout(()=>{ S.synced = true; }, 2500); });
+    this.c.on('reconnect', () => setSt('cn'));
+    this.c.on('close', () => setSt('off'));
+    this.c.on('offline', () => setSt('off'));
+    this.c.on('error', () => setSt('off'));
+    this.c.on('message', (topic, buf) => onMsg(topic, buf.toString()));
+  },
+  setSubs(list){
+    if (!this.c || !this.c.connected) return;
+    const want = new Set(list);
+    [...this.active].filter(t=>!want.has(t)).forEach(t => { this.c.unsubscribe(t); this.active.delete(t); });
+    [...want].filter(t=>!this.active.has(t)).forEach(t => { this.c.subscribe(t,{qos:1}); this.active.add(t); });
+  },
+  pub(topic, obj){ return new Promise((res, rej) => {
+    if (!this.c || !this.c.connected) return rej(new Error('offline'));
+    this.c.publish(topic, obj==null ? '' : JSON.stringify(obj), {qos:1, retain:true}, e => e ? rej(e) : res());
+  }); },
+  clear(topic){ return this.pub(topic, null); }
+};
+function setSt(s){ S.st = s; $('#dot').className = 'dot ' + s; $('#stx').textContent = {on:'online',cn:'conectando',off:'offline'}[s]; }
+function syncSubs(){
+  const l = [T.cfg, T.photos+'+'];
+  if (S.admin) l.push(`${P}/orders/#`, `${P}/approvals/#`);
+  else if (me) l.push(`${P}/orders/${me.phone}/+`, `${P}/approvals/${me.phone}/+`);
+  want.forEach(id => l.push(T.full + id));
+  bus.setSubs(l);
+}
+const want = new Set();
+function needFull(id){ if (!want.has(id)) { want.add(id); syncSubs(); } }
+
+function onMsg(topic, raw){
+  let d = null; if (raw) { try { d = JSON.parse(raw); } catch(e){ return; } }
+  const p = topic.slice(P.length+1).split('/');
+  const isImg = v => typeof v==='string' && v.startsWith('data:image/');
+  if (d) {
+    if (p[0]==='photos' && !(isImg(d.thumb) && typeof d.id==='string' && Number.isFinite(d.price))) return;
+    if (p[0]==='full' && !isImg(d.img)) return;
+    if (p[0]==='orders' && !(typeof d.id==='string' && Array.isArray(d.photos) && Number.isFinite(d.total) && typeof d.phone==='string')) return;
+  }
+  if (p[0]==='config') { S.synced = true; if (d && typeof d==='object') { S.cfg = {...DEF,...d}; applyTheme(S.cfg); } }
+  else if (p[0]==='photos') d ? S.photos.set(p[1], d) : S.photos.delete(p[1]);
+  else if (p[0]==='full') d ? S.full.set(p[1], d.img) : S.full.delete(p[1]);
+  else if (p[0]==='orders') d ? S.orders.set(p[2], d) : S.orders.delete(p[2]);
+  else if (p[0]==='approvals') d ? S.appr.add(p[2]) : S.appr.delete(p[2]);
+  schedule();
+}
+
+/* ---------- Tema (configurável pelo fotógrafo) ---------- */
+function applyTheme(c){
+  const t = PRESETS[c.theme] || PRESETS[0], r = document.documentElement.style;
+  r.setProperty('--bg',t.bg); r.setProperty('--s1',t.s1); r.setProperty('--s2',t.s2); r.setProperty('--ac', c.accent || t.ac);
+  document.querySelector('meta[name=theme-color]').content = t.bg;
+  $('#brand').textContent = c.name || 'Hewerton'; document.title = (c.name||'Hewerton') + ' Fotografia';
+}
+
+/* ---------- Pix (BR Code copia e cola) ---------- */
+function crc16(s){ let c=0xFFFF; for (let i=0;i<s.length;i++){ c^=s.charCodeAt(i)<<8; for(let j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } return c.toString(16).toUpperCase().padStart(4,'0'); }
+const F = (id,v) => id + String(v.length).padStart(2,'0') + v;
+const clean = (t,n) => (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n) || 'NA';
+function pixCode(key, value, name, city, txid){
+  const p = F('00','01')+F('01','12')+F('26',F('00','br.gov.bcb.pix')+F('01',key))+F('52','0000')+F('53','986')+F('54',value.toFixed(2))+F('58','BR')+F('59',clean(name,25))+F('60',clean(city,15))+F('62',F('05',(txid||'').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'));
+  return p + '6304' + crc16(p+'6304');
+}
+
+/* ---------- Render ---------- */
+let raf = 0;
+function schedule(){ if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const a = document.activeElement;
+  if (a && a.tagName==='INPUT' && $('#app').contains(a)) return; render(); renderLb(); }); }
+function go(t){ S.tab = t; render(); window.scrollTo({top:0}); }
+
+function render(){
+  const pend = S.orders.size ? [...S.orders.values()].filter(o=>!S.appr.has(o.id)).length : 0;
+  const nav = $('#nav'); nav.replaceChildren(...[['gal','Álbum','grid'],['ped','Pedidos','bag'],['adm','Fotógrafo','lock']].map(([k,l,i]) =>
+    h('button',{class:S.tab===k?'on':'',onclick:()=>go(k)}, ico(i), l, (k==='adm'&&S.admin&&pend)?h('span',{class:'bdg'},pend):null)));
+  const app = $('#app'); app.replaceChildren();
+  applyTheme(S.cfg);
+  if (S.tab==='gal') viewGal(app); else if (S.tab==='ped') viewPed(app); else viewAdm(app);
+  renderCart();
+}
+
+function viewGal(app){
+  const ph = sorted();
+  app.append(h('div',{class:'hero'}, h('h1',{},S.cfg.name||'Hewerton'), h('p',{},S.cfg.tagline),
+    h('div',{class:'chips'}, h('span',{class:'chip'},ph.length+' foto'+(ph.length===1?'':'s')), h('span',{class:'chip'},'Pagamento via Pix'), h('span',{class:'chip'},'Alta resolução'))));
+  if (!ph.length) { app.append(h('div',{class:'empty'}, S.st==='on' ? 'O álbum ainda não tem fotos.' : 'Conectando ao servidor…')); return; }
+  const g = h('div',{class:'grid'}), an = !S.galSeen; S.galSeen = true;
+  ph.forEach((p,i) => {
+    const on = S.sel.has(p.id);
+    g.append(h('div',{class:'card'+(on?' sel':'')+(an?' an':''),style:'animation-delay:'+Math.min(i*30,300)+'ms'},
+      h('div',{class:'ph',oncontextmenu:e=>e.preventDefault(),onclick:()=>openLb(p.id)}, h('img',{src:p.thumb,alt:'Foto '+p.id,decoding:'async'}),
+        h('span',{class:'bid'},'#'+p.id), h('span',{class:'bp'},money(p.price)),
+        h('button',{class:'ck','aria-label':'Selecionar',onclick:e=>{e.stopPropagation();toggle(p.id);}}, h('i',{},ico('ok'))))));
+  });
+  app.append(g);
+}
+function toggle(id){ S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); render(); renderLb(); }
+const selList = () => [...S.sel].map(id=>S.photos.get(id)).filter(Boolean);
+
+function renderCart(){
+  const c = $('#cart'); c.replaceChildren();
+  const l = selList(); if (S.tab!=='gal' || !l.length) return;
+  const tot = l.reduce((a,p)=>a+p.price,0);
+  c.append(h('div',{class:'cart'}, h('div',{}, h('b',{},money(tot)), h('small',{},l.length+' foto'+(l.length>1?'s':'')+' selecionada'+(l.length>1?'s':''))),
+    h('button',{class:'pri',style:'min-height:48px',onclick:checkout},'Finalizar compra')));
+}
+
+function modal(...box){ const m = $('#modal'); m.replaceChildren(); if (box.length) m.append(h('div',{class:'ov',onclick:e=>{if(e.target.classList.contains('ov'))modal();}}, h('div',{class:'box'},box))); }
+
+/* Lightbox */
+let lb = null;
+function openLb(id){ lb = id; renderLb(); }
+function renderLb(){
+  const el = $('#lb'); el.replaceChildren(); if (!lb) return;
+  const ph = sorted(), i = ph.findIndex(p=>p.id===lb); if (i<0) { lb=null; return; }
+  const p = ph[i], on = S.sel.has(p.id);
+  const mv = d => { lb = ph[(i+d+ph.length)%ph.length].id; renderLb(); };
+  el.append(h('div',{class:'lb'}, h('button',{class:'x ghost',onclick:()=>{lb=null;renderLb();},'aria-label':'Fechar'},ico('x')),
+    h('div',{class:'im',oncontextmenu:e=>e.preventDefault()}, h('img',{src:p.thumb,alt:''})),
+    h('div',{class:'ft'}, h('button',{class:'nv ghost',onclick:()=>mv(-1)},'‹'),
+      h('div',{class:'in'}, h('b',{},'ID #'+p.id), h('div',{style:'color:var(--ac);font-weight:800'},money(p.price))),
+      h('button',{class:on?'':'pri',onclick:()=>toggle(p.id)}, on?'Remover':'Selecionar'), h('button',{class:'nv ghost',onclick:()=>mv(1)},'›'))));
+}
+document.addEventListener('keydown', e => { if (!lb) return; if (e.key==='Escape') { lb=null; renderLb(); } });
+
+/* Checkout com mini cadastro */
+function checkout(){
+  const l = selList(); if (!l.length) return;
+  const tot = l.reduce((a,p)=>a+p.price,0);
+  const n = h('input',{type:'text',placeholder:'Seu nome',autocomplete:'name',value:me?me.name:''});
+  const t = h('input',{type:'tel',placeholder:'(84) 99999-9999',autocomplete:'tel',inputmode:'tel',value:me?me.phone:''});
+  const er = h('div',{class:'err'});
+  [n,t].forEach(i=>i.addEventListener('input',()=>{er.textContent='';}));
+  const btn = h('button',{class:'pri',onclick:async()=>{
+    const name = n.value.trim(), phone = t.value.replace(/\D/g,'');
+    if (name.length<2) return er.textContent = 'Digite seu nome.';
+    if (phone.length<10) return er.textContent = 'Digite um telefone válido com DDD.';
+    if (S.st!=='on' || !S.synced) return er.textContent = 'Conectando ao servidor… tente em instantes.';
+    if (!S.cfg.pixKey) return er.textContent = 'O fotógrafo ainda não configurou o Pix.';
+    btn.disabled = true; er.textContent = '';
+    me = {name,phone}; try { localStorage.setItem('hw_me', JSON.stringify(me)); } catch(e){}
+    const oid = 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    const o = {id:oid, name, phone, photos:l.map(p=>p.id), total:tot, ts:Date.now()};
+    try { await bus.pub(T.order(phone,oid), o); S.orders.set(oid,o); S.sel.clear(); syncSubs(); render(); showPix(o); }
+    catch(e){ btn.disabled = false; er.textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  }},'Confirmar compra e gerar Pix');
+  modal(h('h2',{},'Sua compra'), h('p',{class:'note'},'Revise as fotos e preencha o mini cadastro.'),
+    l.map(p=>h('div',{class:'item'}, h('img',{src:p.thumb,alt:''}), h('div',{}, h('b',{},'ID #'+p.id), h('div',{class:'note',style:'margin:0'},money(p.price))),
+      h('button',{class:'ghost dan',onclick:()=>{S.sel.delete(p.id);render();S.sel.size?checkout():modal();}},'Remover'))),
+    h('div',{class:'tot'}, h('span',{},'Total'), h('span',{style:'color:var(--ac)'},money(tot))),
+    h('label',{},'Nome'), n, h('label',{},'Telefone / WhatsApp'), t, er, h('div',{class:'row'}, btn));
+}
+
+function showPix(o){
+  const code = pixCode(S.cfg.pixKey, o.total, S.cfg.pixName, S.cfg.pixCity, o.id);
+  const ta = h('textarea',{readonly:''}); ta.value = code;
+  let qr = null; try { const q = qrcode(0,'M'); q.addData(code); q.make(); qr = h('img',{class:'qr',src:q.createDataURL(5,2),alt:'QR Code Pix'}); } catch(e){}
+  const cp = h('button',{class:'pri',onclick:async()=>{ try{await navigator.clipboard.writeText(code);}catch(e){ta.select();document.execCommand('copy');} cp.textContent='Copiado ✓'; toast('Código Pix copiado'); }},'Copiar código Pix');
+  const wa = S.cfg.wa ? h('a',{href:'https://wa.me/'+waNum(S.cfg.wa)+'?text='+encodeURIComponent('Olá! Paguei o pedido '+o.id.slice(1).toUpperCase()+' ('+o.photos.map(i=>'#'+i).join(', ')+') no valor de '+money(o.total)+'. Nome: '+o.name),target:'_blank',rel:'noopener',style:'text-decoration:none;flex:1'}, h('button',{style:'width:100%'},'Avisar no WhatsApp')) : null;
+  modal(h('h2',{},'Pague com Pix'), h('div',{style:'font-size:2rem;font-weight:800;color:var(--ac);margin:6px 0'},money(o.total)), qr, ta,
+    h('div',{class:'row'}, cp, wa), h('div',{class:'row',style:'margin-top:10px'}, h('button',{class:'ghost',onclick:()=>{modal();go('ped');}},'Ver meus pedidos')),
+    h('p',{class:'note'},'Pague no app do banco com “Pix copia e cola” ou pelo QR Code. Depois que o Hewerton confirmar o pagamento, o download é liberado em Pedidos.'));
+}
+
+/* Pedidos do cliente */
+function viewPed(app){
+  app.append(h('div',{class:'hero',style:'padding-bottom:10px'}, h('h1',{style:'font-size:2rem'},'Meus pedidos')));
+  if (!me) { app.append(h('div',{class:'empty'},'Faça sua primeira compra para acompanhar seus pedidos aqui.')); return; }
+  app.append(h('p',{class:'note',style:'text-align:center'},me.name+' · '+me.phone));
+  const mine = [...S.orders.values()].filter(o=>o.phone===me.phone).sort((a,b)=>b.ts-a.ts);
+  if (!mine.length) { app.append(h('div',{class:'empty'},S.st==='on'?'Você ainda não fez pedidos.':'Conectando…')); return; }
+  mine.forEach(o => {
+    const ok = S.appr.has(o.id); if (ok) o.photos.forEach(needFull);
+    app.append(h('div',{class:'ord'},
+      h('h3',{}, 'Pedido '+o.id.slice(1).toUpperCase(), h('span',{class:'tag '+(ok?'ok':'pe')}, ok?'Download liberado':'Aguardando aprovação')),
+      h('div',{class:'note'}, new Date(o.ts).toLocaleString('pt-BR')+' · '+money(o.total)),
+      h('div',{class:'thumbs'}, o.photos.map(id=>{const p=S.photos.get(id);return p&&h('img',{src:p.thumb,alt:''});})),
+      h('div',{class:'row',style:'margin-top:6px'}, ok
+        ? o.photos.map(id=>h('button',{class:'pri',disabled:!S.full.has(id),onclick:()=>download(id)}, S.full.has(id)?'Baixar #'+id:'Carregando #'+id+'…'))
+        : [h('button',{onclick:()=>showPix(o)},'Ver Pix')])));
+  });
+}
+function download(id){
+  const img = S.full.get(id); if (!img) return toast('Foto ainda carregando…');
+  fetch(img).then(r=>r.blob()).then(b=>{ const u = URL.createObjectURL(b), a = h('a',{href:u,download:'hewerton-'+id+'.jpg'}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); toast('Download iniciado'); }).catch(()=>toast('Não foi possível baixar. Tente de novo.'));
+}
+
+/* ---------- Área do fotógrafo ---------- */
+async function sha(s){ try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); } catch(e){ return 'p:'+s; } }
+function viewAdm(app){
+  if (!S.admin) {
+    const pw = h('input',{type:'password',inputmode:'numeric',placeholder:'Senha',autocomplete:'current-password',style:'text-align:center'}), er = h('div',{class:'err'});
+    const enter = async () => {
+      if (S.st!=='on' || !S.synced) return er.textContent = 'Conectando ao servidor… tente em instantes.';
+      const ok = S.cfg.pwHash ? (await sha(pw.value))===S.cfg.pwHash : pw.value===ADMIN_PASS_PADRAO;
+      if (!ok) return er.textContent = 'Senha incorreta.';
+      S.admin = true; try { sessionStorage.setItem('hw_adm','1'); } catch(e){} syncSubs(); render();
+    };
+    pw.addEventListener('keydown',e=>{ if(e.key==='Enter') enter(); });
+    app.append(h('div',{class:'pane pw'}, h('div',{style:'width:56px;margin:0 auto 10px;color:var(--ac)'},ico('lock')), h('h2',{style:'margin:0 0 14px'},'Área do fotógrafo'), pw, er, h('div',{class:'row'},h('button',{class:'pri',onclick:enter},'Entrar'))));
+    return;
+  }
+  const pend = [...S.orders.values()].filter(o=>!S.appr.has(o.id)).length;
+  const tabs = [['fotos','Fotos'],['pedidos','Pedidos'+(pend?' ('+pend+')':'')],['visual','Aparência'],['pix','Pix e dados']];
+  app.append(h('div',{class:'tabs'}, tabs.map(([k,l])=>h('button',{class:S.aTab===k?'on':'',onclick:()=>{S.aTab=k;render();}},l)),
+    h('button',{class:'ghost',onclick:()=>{S.admin=false;try{sessionStorage.removeItem('hw_adm');}catch(e){} syncSubs();render();}},'Sair')));
+  if (S.aTab==='fotos') admFotos(app); else if (S.aTab==='pedidos') admPed(app); else if (S.aTab==='visual') admVisual(app); else admPix(app);
+}
+
+/* Compressão de imagem no navegador */
+function shrink(im, max, q, limit){
+  let s = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight)), out, cv = document.createElement('canvas');
+  for (let i=0;i<7;i++){
+    cv.width = Math.round(im.naturalWidth*s); cv.height = Math.round(im.naturalHeight*s);
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    out = cv.toDataURL('image/jpeg', q);
+    if (!limit || out.length <= limit) break;
+    q = Math.max(.6, q-.07); s *= .88;
+  }
+  return out;
+}
+async function loadImg(file){ const u = URL.createObjectURL(file), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im; }
+
+function admFotos(app){
+  const price = h('input',{type:'number',min:'1',step:'0.01',value:S.cfg.price,inputmode:'decimal'});
+  const file = h('input',{type:'file',accept:'image/*',multiple:'',style:'display:none'}), st = h('div',{class:'note',id:'upst'}, S.up);
+  const say = m => { S.up = m; const e = $('#upst'); if (e) e.textContent = m; };
+  file.addEventListener('change', async () => {
+    const v = parseFloat(price.value); if (!(v>0)) return say('Defina um valor válido.');
+    if (S.st!=='on') return say('Sem conexão com o servidor.');
+    let n = sorted().reduce((m,p)=>Math.max(m,parseInt(p.id,10)||0),0); const fs = [...file.files];
+    for (let i=0;i<fs.length;i++){
+      say('Enviando '+(i+1)+' de '+fs.length+'…');
+      try {
+        const im = await loadImg(fs[i]), id = String(++n).padStart(4,'0');
+        await bus.pub(T.full+id, {img:shrink(im,2400,.86,900000)});
+        await bus.pub(T.photos+id, {id, price:v, thumb:shrink(im,720,.72,0), ts:Date.now()});
+      } catch(e){ say('Falha ao enviar a foto '+(i+1)+'. Verifique a conexão.'); return; }
+    }
+    say('Fotos publicadas ✓'); file.value = '';
+  });
+  app.append(h('div',{class:'pane'}, h('h3',{},'Adicionar fotos'),
+    h('p',{class:'note'},'Cada foto ganha um ID automático. O valor vale para as fotos enviadas agora; depois você ajusta cada uma.'),
+    h('label',{},'Valor por foto (R$)'), price, h('div',{class:'row'}, h('button',{class:'pri',onclick:()=>file.click()},'Escolher fotos')), st, file));
+  const ph = sorted(); if (!ph.length) return;
+  const g = h('div',{class:'grid'});
+  ph.forEach(p => {
+    const pi = h('input',{type:'number',min:'1',step:'0.01',value:p.price,inputmode:'decimal'});
+    g.append(h('div',{class:'card'}, h('div',{class:'ph',style:'aspect-ratio:1'}, h('img',{src:p.thumb,alt:''}), h('span',{class:'bid'},'#'+p.id)),
+      h('div',{class:'mini'}, pi,
+        h('button',{onclick:async()=>{const v=parseFloat(pi.value); if(!(v>0))return; try{await bus.pub(T.photos+p.id,{...p,price:v});toast('Valor salvo');}catch(e){toast('Sem conexão');}}},'✓'),
+        h('button',{class:'dan','aria-label':'Excluir',onclick:()=>askDel(p)},'🗑'))));
+  });
+  app.append(g);
+}
+
+function askDel(p){
+  modal(h('h2',{},'Excluir foto #'+p.id+'?'), h('div',{class:'row'},
+    h('button',{class:'ghost',onclick:()=>modal()},'Cancelar'),
+    h('button',{class:'dan',onclick:async()=>{
+      try { await bus.clear(T.photos+p.id); await bus.clear(T.full+p.id); S.photos.delete(p.id); }
+      catch(e){ toast('Sem conexão'); }
+      modal(); render();
+    }},'Excluir')));
+}
+
+function admPed(app){
+  const l = [...S.orders.values()].sort((a,b)=>(S.appr.has(a.id)-S.appr.has(b.id))||(b.ts-a.ts));
+  if (!l.length) return app.append(h('div',{class:'empty'},'Nenhum pedido ainda.'));
+  l.forEach(o => {
+    const ok = S.appr.has(o.id);
+    app.append(h('div',{class:'ord'},
+      h('h3',{}, o.name, h('span',{class:'tag '+(ok?'ok':'pe')}, ok?'Liberado':'Pendente')),
+      h('div',{class:'note'}, h('a',{href:'https://wa.me/'+waNum(o.phone),target:'_blank',rel:'noopener'},o.phone),' · '+new Date(o.ts).toLocaleString('pt-BR')),
+      h('div',{class:'note'}, 'Pedido '+o.id.slice(1).toUpperCase()+' · '+o.photos.map(i=>'#'+i).join(', ')),
+      h('div',{class:'thumbs'}, o.photos.map(id=>{const p=S.photos.get(id);return p&&h('img',{src:p.thumb,alt:''});})),
+      h('div',{style:'font-size:1.2rem;font-weight:800;color:var(--ac)'},money(o.total)),
+      (()=>{ const ps = o.photos.map(i=>S.photos.get(i)); if (ps.some(x=>!x)) return null; const c = ps.reduce((a,x)=>a+x.price,0); return Math.abs(c-o.total)>0.005 ? h('div',{class:'err'},'Atenção: pelos preços atuais o total seria '+money(c)+'. Confira o Pix recebido.') : null; })(),
+      h('div',{class:'row'},
+        ok ? h('button',{class:'dan',onclick:async()=>{try{await bus.clear(T.appr(o.phone,o.id));S.appr.delete(o.id);render();}catch(e){toast('Sem conexão');}}},'Bloquear download')
+           : h('button',{class:'pri',onclick:async()=>{try{await bus.pub(T.appr(o.phone,o.id),{id:o.id,ts:Date.now()});S.appr.add(o.id);render();toast('Download liberado');}catch(e){toast('Sem conexão');}}},'Liberar download'),
+        h('button',{class:'ghost dan',onclick:async()=>{try{await bus.clear(T.order(o.phone,o.id));await bus.clear(T.appr(o.phone,o.id));S.orders.delete(o.id);S.appr.delete(o.id);render();}catch(e){toast('Sem conexão');}}},'Excluir'))));
+  });
+}
+
+function admVisual(app){
+  const d = {...S.cfg};
+  const nm = h('input',{type:'text',value:d.name,maxlength:'30'}), tg = h('input',{type:'text',value:d.tagline,maxlength:'140'}), ac = h('input',{type:'color',value:d.accent||PRESETS[d.theme||0].ac});
+  const pre = h('div',{class:'pre'}), set = () => PRESETS.forEach((p,i)=>pre.children[i].classList.toggle('on',(d.theme||0)===i));
+  PRESETS.forEach((p,i)=>pre.append(h('button',{onclick:()=>{d.theme=i;d.accent='';ac.value=p.ac;applyTheme(d);set();}}, h('span',{class:'sw',style:'background:'+p.ac}), p.n)));
+  set();
+  nm.addEventListener('input',()=>{d.name=nm.value;applyTheme(d);}); tg.addEventListener('input',()=>{d.tagline=tg.value;});
+  ac.addEventListener('input',()=>{d.accent=ac.value;applyTheme(d);});
+  app.append(h('div',{class:'pane'}, h('h3',{},'Aparência do site'), h('p',{class:'note'},'Tudo em tons de azul escuro e preto. Veja a prévia ao vivo.'),
+    h('label',{},'Nome do estúdio'), nm, h('label',{},'Frase de apresentação'), tg, h('label',{},'Paleta'), pre, h('label',{},'Cor de destaque'), ac,
+    h('div',{class:'row'}, h('button',{class:'pri',onclick:()=>saveCfg(d)},'Salvar aparência'))));
+}
+function admPix(app){
+  const k = h('input',{type:'text',value:S.cfg.pixKey,placeholder:'CPF, e-mail, +5584999999999 ou chave aleatória',autocapitalize:'off'}),
+        n = h('input',{type:'text',value:S.cfg.pixName,maxlength:'25'}), c = h('input',{type:'text',value:S.cfg.pixCity,maxlength:'15'}),
+        p = h('input',{type:'number',min:'1',step:'0.01',value:S.cfg.price,inputmode:'decimal'}), w = h('input',{type:'tel',value:S.cfg.wa,placeholder:'84999999999'}),
+        pw = h('input',{type:'password',placeholder:'Nova senha (deixe vazio para manter)',autocomplete:'new-password'});
+  app.append(h('div',{class:'pane'}, h('h3',{},'Pix e dados'),
+    h('label',{},'Chave Pix (onde você recebe)'), k, h('p',{class:'note'},'Se for telefone, use o formato +55DDDNÚMERO. CPF/CNPJ só números.'), h('label',{},'Nome do recebedor'), n, h('label',{},'Cidade'), c,
+    h('label',{},'Valor padrão por foto (R$)'), p, h('label',{},'Seu WhatsApp (opcional, para o cliente avisar o pagamento)'), w,
+    h('label',{},'Alterar senha da área do fotógrafo'), pw,
+    h('div',{class:'row'}, h('button',{class:'pri',onclick:async()=>{
+      const d = {...S.cfg, pixKey:k.value.trim(), pixName:n.value.trim()||'Hewerton', pixCity:c.value.trim()||'Natal', price:parseFloat(p.value)||50, wa:w.value.replace(/\D/g,'')};
+      if (pw.value) { if (pw.value.length<4) return toast('A senha precisa ter 4+ caracteres'); d.pwHash = await sha(pw.value); }
+      saveCfg(d);
+    }},'Salvar'))));
+}
+async function saveCfg(d){ try { await bus.pub(T.cfg, d); S.cfg = {...DEF,...d}; toast('Configurações salvas ✓'); render(); } catch(e){ toast('Sem conexão com o servidor'); } }
+
+/* ---------- Início ---------- */
+render();
+try { bus.connect(); } catch(e){ setSt('off'); }
+</script>
+</body>
+</html>
