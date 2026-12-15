@@ -127,7 +127,7 @@ const DEFAULTS={
 };
 const $=s=>document.querySelector(s);
 const state={
-  photos:new Map(),full:new Map(),orders:new Map(),approved:new Set(),
+  photos:new Map(),full:new Map(),fullChunks:new Map(),fullMeta:new Map(),orders:new Map(),approved:new Set(),
   cfg:{...DEFAULTS},tab:'gallery',adminTab:'photos',selected:new Set(),albumFilter:'all',photoSearch:'',
   admin:false,connected:false,synced:false,uploadMessage:'',client:null,albumOpen:false,
   subscriptions:new Set()
@@ -138,6 +138,50 @@ const PHOTO_DB='hewerton_fotografia_db',PHOTO_STORE='photos',ORIGINAL_STORE='ori
 function openPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponível'));return}const req=indexedDB.open(PHOTO_DB,2);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(PHOTO_STORE))req.result.createObjectStore(PHOTO_STORE,{keyPath:'id'});if(!req.result.objectStoreNames.contains(ORIGINAL_STORE))req.result.createObjectStore(ORIGINAL_STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function persistPhotoLocal(photo){try{const db=await openPhotoDB();await new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,'readwrite');tx.objectStore(PHOTO_STORE).put(photo);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(error){console.warn('Cache local da foto indisponível',error)}}
 async function persistOriginalLocal(id,img){try{const db=await openPhotoDB();await new Promise((resolve,reject)=>{const tx=db.transaction(ORIGINAL_STORE,'readwrite');tx.objectStore(ORIGINAL_STORE).put({id,img});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(error){console.warn('Cache local do original indisponível',error)}}
+
+// Envia a imagem em mensagens pequenas para evitar o limite de payload do broker MQTT.
+const FULL_CHUNK_SIZE=48*1024;
+async function publishOriginalInChunks(id,dataUrl){
+  const comma=dataUrl.indexOf(',');
+  if(comma<0)throw new Error('Formato da imagem original inválido');
+  const header=dataUrl.slice(0,comma+1),body=dataUrl.slice(comma+1);
+  const total=Math.ceil(body.length/FULL_CHUNK_SIZE);
+  if(!total)throw new Error('Imagem original vazia');
+  for(let index=0;index<total;index++){
+    const chunk=body.slice(index*FULL_CHUNK_SIZE,(index+1)*FULL_CHUNK_SIZE);
+    await publish(`${TOPIC.full}${id}/chunk/${index}`,{index,data:chunk});
+  }
+  // O manifesto é publicado por último: só anuncia a foto quando todos os blocos foram salvos.
+  const manifest={type:'manifest',id,total,header,length:body.length};
+  await publish(`${TOPIC.full}${id}/meta`,manifest);
+  state.fullMeta.set(id,manifest);
+}
+
+function subscribeFullPhoto(id){
+  if(!state.client?.connected)return;
+  const topic=TOPIC.full+id+'/#';
+  if(!state.subscriptions.has(topic)){
+    state.client.subscribe(topic,{qos:1},error=>{if(error)console.warn('Falha ao solicitar foto original',id,error)});
+    state.subscriptions.add(topic);
+  }
+}
+function tryAssembleOriginal(id){
+  const meta=state.fullMeta.get(id),chunks=state.fullChunks.get(id);
+  if(!meta||!chunks||chunks.size<meta.total)return false;
+  let body='';
+  for(let i=0;i<meta.total;i++){
+    const part=chunks.get(i);
+    if(typeof part!=='string')return false;
+    body+=part;
+  }
+  if(body.length!==meta.length)return false;
+  const dataUrl=meta.header+body;
+  state.full.set(id,dataUrl);
+  persistOriginalLocal(id,dataUrl);
+  state.fullChunks.delete(id);state.fullMeta.delete(id);
+  saveLocalCache();render();
+  return true;
+}
 async function restorePhotosFromDB(){try{const db=await openPhotoDB();const read=store=>new Promise((resolve,reject)=>{const tx=db.transaction(store,'readonly'),req=tx.objectStore(store).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});const [photos,originals]=await Promise.all([read(PHOTO_STORE),read(ORIGINAL_STORE)]);db.close();photos.forEach(photo=>{if(photo?.id&&!state.photos.has(photo.id))state.photos.set(photo.id,photo)});originals.forEach(item=>{if(item?.id&&item.img)state.full.set(item.id,item.img)});render()}catch(error){console.warn('Não foi possível restaurar fotos locais',error)}}
 function deletePhotoLocal(id){openPhotoDB().then(db=>{const tx=db.transaction([PHOTO_STORE,ORIGINAL_STORE],'readwrite');tx.objectStore(PHOTO_STORE).delete(id);tx.objectStore(ORIGINAL_STORE).delete(id);tx.oncomplete=()=>db.close()}).catch(()=>{})}
 function saveLocalCache(){
@@ -241,12 +285,22 @@ function receiveMessage(topic,raw){
   const isImage=value=>typeof value==='string'&&value.startsWith('data:image/');
   if(data){
     if(kind==='photos'&&!(isImage(data.thumb)&&typeof data.id==='string'&&Number.isFinite(data.price)))return;
-    if(kind==='full'&& !isImage(data.img))return;
+    if(kind==='full'&&parts[2]==null&&!isImage(data.img))return;
+    if(kind==='full'&&parts[2]==='meta'&&!(data.type==='manifest'&&Number.isInteger(data.total)&&data.total>0&&typeof data.header==='string'&&Number.isInteger(data.length)))return;
+    if(kind==='full'&&parts[2]==='chunk'&&!(Number.isInteger(data.index)&&typeof data.data==='string'))return;
     if(kind==='orders'&&!(typeof data.id==='string'&&Array.isArray(data.photos)&&Number.isFinite(data.total)&&typeof data.phone==='string'))return;
   }
   if(kind==='config'){state.cfg={...DEFAULTS,...(data||{})};applyConfig()}
   if(kind==='photos'){data?state.photos.set(parts[1],data):state.photos.delete(parts[1])}
-  if(kind==='full'){data?state.full.set(parts[1],data.img):state.full.delete(parts[1])}
+  if(kind==='full'&&parts[2]==null){data?state.full.set(parts[1],data.img):state.full.delete(parts[1])}
+  if(kind==='full'&&parts[2]==='meta'){
+    if(data){state.fullMeta.set(parts[1],data);if(!state.fullChunks.has(parts[1]))state.fullChunks.set(parts[1],new Map());tryAssembleOriginal(parts[1])}
+    else{state.fullMeta.delete(parts[1]);state.fullChunks.delete(parts[1]);state.full.delete(parts[1])}
+  }
+  if(kind==='full'&&parts[2]==='chunk'){
+    if(data){if(!state.fullChunks.has(parts[1]))state.fullChunks.set(parts[1],new Map());state.fullChunks.get(parts[1]).set(data.index,data.data);tryAssembleOriginal(parts[1])}
+    else{const chunks=state.fullChunks.get(parts[1]);if(chunks)chunks.delete(Number(parts[3]))}
+  }
   if(kind==='orders'){data?state.orders.set(parts[2],data):state.orders.delete(parts[2])}
   if(kind==='approvals'){data?state.approved.add(parts[2]):state.approved.delete(parts[2])}
   saveLocalCache();render();
@@ -428,16 +482,17 @@ function renderCustomerOrders(app){
     );
     if(approved){
       order.photos.forEach(id=>{
-        const button=el('button',{class:'primary',disabled:!state.full.has(id),onclick:()=>downloadPhoto(id)},state.full.has(id)?'Baixar foto #'+id:'Preparando foto #'+id+'…');
+        const ready=state.full.has(id);
+        const button=el('button',{class:'primary',disabled:!ready,onclick:()=>downloadPhoto(id)},ready?'Baixar foto #'+id:'Preparando foto #'+id+'…');
         card.append(button);
-        if(!state.full.has(id)&&state.client?.connected){state.client.subscribe(TOPIC.full+id,{qos:1});state.subscriptions.add(TOPIC.full+id)}
+        if(!state.full.has(id))subscribeFullPhoto(id);
       });
     }else card.append(el('div',{class:'row'},el('button',{onclick:()=>showPix(order)},'Ver dados do Pix'),el('button',{class:'whatsapp-inline',onclick:()=>openWhatsApp(order)},'Enviar comprovante pelo WhatsApp')));
     app.append(card);
   });
 }
 function downloadPhoto(id){
-  const data=state.full.get(id);if(!data){toast('Arquivo ainda carregando');return}
+  const data=state.full.get(id);if(!data||!data.startsWith('data:image/')){toast('A fotografia ainda está sendo recebida. Aguarde a conclusão.');return}
   try{
     const a=el('a',{href:data,download:'hewerton-fotografia-'+id+'.jpg'});
     document.body.append(a);a.click();a.remove();toast('Download iniciado');
@@ -530,7 +585,7 @@ function renderAdminPhotos(app){
         message.textContent=`Preparando arquivo original ${i+1} de ${selectedFiles.length}…`;
         const original=resizeOriginal(image,1800,.72);
         state.full.set(id,original);persistOriginalLocal(id,original);
-        await publish(TOPIC.full+id,{img:original});
+        await publishOriginalInChunks(id,original);
         saveLocalCache();
       }catch(error){message.textContent='Falha ao salvar a foto: '+error.message;upload.disabled=false;return}
     }
@@ -555,7 +610,7 @@ function confirmDelete(photo){
   showModal(el('h2',{},'Excluir foto #'+photo.id+'?'),el('p',{class:'muted'},'A miniatura e o arquivo original serão removidos dos tópicos MQTT.'),el('div',{class:'row'},
     el('button',{onclick:()=>showModal(null)},'Cancelar'),
     el('button',{class:'danger',onclick:async()=>{
-      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);state.photos.delete(photo.id);deletePhotoLocal(photo.id);state.full.delete(photo.id);saveLocalCache();showModal(null);render()}catch{toast('Não foi possível excluir')}
+      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);const meta=state.fullMeta.get(photo.id);if(meta){for(let i=0;i<meta.total;i++)await publish(`${TOPIC.full}${photo.id}/chunk/${i}`,null);await publish(`${TOPIC.full}${photo.id}/meta`,null)}state.photos.delete(photo.id);deletePhotoLocal(photo.id);state.full.delete(photo.id);state.fullChunks.delete(photo.id);state.fullMeta.delete(photo.id);saveLocalCache();showModal(null);render()}catch{toast('Não foi possível excluir')}
     }},'Confirmar exclusão')));
 }
 function renderAdminOrders(app){
