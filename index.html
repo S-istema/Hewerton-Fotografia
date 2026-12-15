@@ -30,6 +30,66 @@ label{display:block;margin:13px 0 6px;color:var(--muted);font-size:.83rem;font-w
 #toast{position:fixed;z-index:80;bottom:100px;left:50%;transform:translateX(-50%);background:#172943;border:1px solid #68a1ff66;border-radius:30px;padding:10px 17px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1}
 .qr{display:block;width:190px;height:190px;object-fit:contain;background:white;padding:8px;border-radius:12px;margin:12px auto}
 .catalog-tools{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 17px}.album-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.album-heading h2{margin:0;font-size:1.2rem}.photo-meta{padding:10px 12px 13px}.photo-person{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo-album{font-size:.76rem;color:var(--muted);margin-top:2px}.album-select{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.album-select button{white-space:nowrap;flex:0 0 auto}.album-select button.active{border-color:var(--blue);color:var(--blue);background:#68a1ff18}.search-count{font-size:.78rem;color:var(--muted);margin:0 0 10px}@media(min-width:650px){.catalog-tools{grid-template-columns:1fr 230px}.hero{padding-top:54px}}@media(max-width:380px){main{padding-left:10px;padding-right:10px}.grid{gap:8px}.card{border-radius:13px}.photo-id{font-size:10px;padding:4px 7px}.photo-price{font-size:.92rem}.photo:after{font-size:17px}.cart{left:8px;right:8px}.brand{letter-spacing:.08em;font-size:.78rem}}@media(orientation:landscape) and (max-height:520px){.hero{padding:20px 8px}.modal{max-height:95vh}.lightbox .stage{padding-top:48px}}
+
+/* POLIMENTO MOBILE-FIRST: alvos de toque maiores, hierarquia e navegação compacta */
+button{min-height:48px;padding:12px 17px;border-radius:15px;font-size:.94rem;letter-spacing:.01em;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,border-color .16s ease;touch-action:manipulation}
+button:active{transform:scale(.97);filter:brightness(1.12)}
+button.primary{background:linear-gradient(135deg,#78b0ff 0%,#477fe0 55%,#315fc0 100%);box-shadow:0 7px 18px #397be04a,inset 0 1px #ffffff55;color:#fff}
+button:not(.primary):not(.danger):not(.ghost){background:linear-gradient(180deg,#1c2c45,#142239);border-color:#ffffff20;box-shadow:inset 0 1px #ffffff0b}
+button.danger{background:#ff718212;border-color:#ff71824a}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #78b0ff;outline-offset:2px}
+header{min-height:64px;padding:10px 14px;gap:10px}
+.brand{min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status{flex-shrink:0;font-size:.72rem}
+main{padding:12px 13px calc(155px + env(safe-area-inset-bottom));}
+.hero{padding:32px 4px 25px}.hero h1{font-size:clamp(2.25rem,12vw,3.8rem)}.hero p{font-size:.92rem;line-height:1.6;max-width:34rem}
+.pills{gap:6px}.pill{padding:6px 10px;font-size:.72rem}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{border-radius:15px;box-shadow:0 7px 20px #0005}.photo{aspect-ratio:3/4}
+.photo-meta{padding:9px 10px 12px}.photo-person{font-size:.88rem}.photo-album{font-size:.7rem}
+.photo-id{top:7px;left:7px}.select{width:42px;height:42px;min-height:42px;padding:0;font-size:1.1rem}
+.album-heading{margin:17px 0 10px}.album-heading h2{font-size:1.08rem}
+.album-select{margin:0 -2px 9px;padding:3px 2px 11px;scrollbar-width:none}.album-select::-webkit-scrollbar{display:none}.album-select button{min-height:42px;padding:9px 14px;border-radius:30px}
+.catalog-tools{gap:8px;margin-bottom:12px}
+input,textarea{min-height:49px;padding:13px 14px;border-radius:14px;font-size:16px}
+input[type=file]{font-size:.88rem;min-height:50px}
+label{margin:14px 0 7px;font-size:.8rem}
+.panel,.order{padding:15px;border-radius:17px;margin-bottom:12px}
+.panel h2{font-size:1.18rem}.panel .row{display:grid;grid-template-columns:1fr;gap:8px}
+.panel .row button,.panel>button{width:100%}
+.row{gap:8px}.row button{flex:1;min-width:0}
+.tabs{padding:2px 1px 9px;margin:0 -2px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{min-height:43px;padding:9px 13px}
+nav{gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));min-height:67px}
+nav button{min-height:48px;max-width:none;padding:7px 4px;border-radius:13px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button:before{font-size:1.1rem;line-height:1.1}
+nav button:nth-child(1):before{content:'▦'}nav button:nth-child(2):before{content:'▤'}nav button:nth-child(3):before{content:'◉'}
+nav button.active{background:linear-gradient(180deg,#68a1ff20,#68a1ff0a);box-shadow:inset 0 0 0 1px #68a1ff35}
+.cart{bottom:calc(76px + env(safe-area-inset-bottom));padding:10px 11px 10px 14px;border-radius:16px;gap:8px}
+.cart strong{font-size:1.02rem}.cart button{min-height:46px;padding:10px 15px;white-space:nowrap}
+.modal-bg{align-items:flex-end}.modal{width:100%;max-width:none;max-height:91dvh;border-radius:24px 24px 0 0;padding:21px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.modal:before{content:'';display:block;width:42px;height:4px;border-radius:9px;background:#ffffff45;margin:-9px auto 17px}
+.modal h2{font-size:1.3rem}.modal .row{display:grid;grid-template-columns:1fr}.modal .row>*{width:100%}.modal button{width:100%}
+.item{gap:9px}.item img{width:48px;height:48px}.total{font-size:1.08rem}
+.order h3{align-items:flex-start;flex-wrap:wrap}.order button{width:100%;margin-top:8px}
+.lightbox .foot{padding:10px 9px calc(10px + env(safe-area-inset-bottom));gap:7px}.lightbox .foot button{min-width:45px;padding:9px 12px}.lightbox .foot .grow{min-width:0}.lightbox .foot strong{font-size:.88rem}
+.qr{width:min(58vw,190px);height:auto;aspect-ratio:1}
+#toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;bottom:calc(88px + env(safe-area-inset-bottom));font-size:.86rem}
+@media(min-width:650px){
+ main{padding:24px 20px 130px}.hero{padding:52px 8px 35px}
+ .panel .row{display:flex}.panel .row button{width:auto}
+ .modal-bg{align-items:center}.modal{max-width:540px;border-radius:23px;padding:24px;max-height:88vh}
+ .modal:before{display:none}.modal .row{display:flex}.modal .row>*{width:auto}
+ .order button{width:auto}.order .row{display:flex}
+ nav{min-height:65px}nav button{flex-direction:row;gap:7px;font-size:.82rem}
+ nav button:before{font-size:1rem}
+}
+@media(max-width:360px){
+ main{padding-left:9px;padding-right:9px}.grid{gap:7px}.photo-meta{padding:8px}.photo-person{font-size:.8rem}
+ .brand{font-size:.72rem}.logo{width:34px;height:34px}.status{font-size:.66rem}
+ .cart small{font-size:.7rem}.cart strong{font-size:.92rem}.cart button{font-size:.82rem;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 @media print{body{display:none!important}}
 </style>
 </head>
@@ -73,6 +133,26 @@ const state={
   subscriptions:new Set()
 };
 let customer=null,lightboxId=null,toastTimer=null;
+const CACHE_KEY='hw_catalog_cache_v2';
+function saveLocalCache(){
+  try{
+    const payload={savedAt:Date.now(),cfg:state.cfg,photos:[...state.photos.values()],orders:[...state.orders.values()],approved:[...state.approved]};
+    localStorage.setItem(CACHE_KEY,JSON.stringify(payload));
+  }catch(error){
+    // Se o armazenamento estiver cheio, conserva os dados essenciais sem miniaturas.
+    try{const payload={savedAt:Date.now(),cfg:state.cfg,photos:[...state.photos.values()].map(({thumb,...p})=>p),orders:[...state.orders.values()],approved:[...state.approved]};localStorage.setItem(CACHE_KEY,JSON.stringify(payload))}catch(e){console.warn('Cache local indisponível',e)}
+  }
+}
+function loadLocalCache(){
+  try{
+    const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(!cached)return;
+    if(cached.cfg&&typeof cached.cfg==='object')state.cfg={...DEFAULTS,...cached.cfg};
+    if(Array.isArray(cached.photos))cached.photos.forEach(p=>{if(p&&typeof p.id==='string')state.photos.set(p.id,p)});
+    if(Array.isArray(cached.orders))cached.orders.forEach(o=>{if(o&&typeof o.id==='string')state.orders.set(o.id,o)});
+    if(Array.isArray(cached.approved))cached.approved.forEach(id=>state.approved.add(id));
+  }catch(error){console.warn('Não foi possível restaurar o cache local',error)}
+}
+loadLocalCache();
 try{customer=JSON.parse(localStorage.getItem('hw_customer')||'null')}catch{}
 try{state.admin=sessionStorage.getItem('hw_admin')==='1'}catch{}
 
@@ -162,7 +242,7 @@ function receiveMessage(topic,raw){
   if(kind==='full'){data?state.full.set(parts[1],data.img):state.full.delete(parts[1])}
   if(kind==='orders'){data?state.orders.set(parts[2],data):state.orders.delete(parts[2])}
   if(kind==='approvals'){data?state.approved.add(parts[2]):state.approved.delete(parts[2])}
-  render();
+  saveLocalCache();render();
 }
 function go(tab){state.tab=tab;render();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){
@@ -232,11 +312,11 @@ function renderCart(){
     el('button',{class:'primary',onclick:checkout},'Continuar')
   ));
 }
-function showModal(content){
+function showModal(...content){
   const target=$('#modal');target.replaceChildren();
-  if(!content)return;
+  if(!content.length||content[0]==null)return;
   target.append(el('div',{class:'modal-bg',onclick:e=>{if(e.target===e.currentTarget)showModal(null)}},
-    el('section',{class:'modal'},content)));
+    el('section',{class:'modal'},...content)));
 }
 function openLightbox(id){lightboxId=id;renderLightbox()}
 function renderLightbox(){
@@ -279,7 +359,7 @@ function checkout(){
     try{
       customer={name:order.name,phone:cleanPhone};localStorage.setItem('hw_customer',JSON.stringify(customer));
       await publish(TOPIC.order(cleanPhone,orderId),order);
-      state.orders.set(orderId,order);state.selected.clear();subscribeTopics();
+      state.orders.set(orderId,order);saveLocalCache();state.selected.clear();subscribeTopics();
       showPix(order);
     }catch(e){confirm.disabled=false;error.textContent='Não foi possível registrar o pedido. Tente novamente.'}
   }},'Confirmar e gerar Pix');
@@ -457,7 +537,7 @@ function renderAdminPhotos(app){
     const newName=el('input',{type:'text',maxlength:'90',value:photo.personName||'',placeholder:'Nome da pessoa'});
     const save=el('button',{onclick:async()=>{
       const value=Number(newPrice.value);if(!(value>0))return;
-      try{await publish(TOPIC.photos+photo.id,{...photo,price:value,personName:newName.value.trim()||'Pessoa não identificada'});toast('Foto atualizada')}catch{toast('Falha ao salvar')}
+      try{await publish(TOPIC.photos+photo.id,{...photo,price:value,personName:newName.value.trim()||'Pessoa não identificada'});state.photos.set(photo.id,{...photo,price:value,personName:newName.value.trim()||'Pessoa não identificada'});saveLocalCache();toast('Foto atualizada')}catch{toast('Falha ao salvar')}
     }},'Salvar dados');
     const remove=el('button',{class:'danger',onclick:()=>confirmDelete(photo)},'Excluir');
     grid.append(el('article',{class:'card'},el('div',{class:'photo'},el('img',{src:photo.thumb,alt:''}),el('span',{class:'photo-id'},'#'+photo.id)),el('div',{style:'padding:10px'},el('div',{class:'muted'},albumTitle(photo)),el('label',{},'Nome da pessoa'),newName,el('label',{},'Preço'),newPrice,el('div',{class:'row'},save,remove))));
@@ -468,7 +548,7 @@ function confirmDelete(photo){
   showModal(el('h2',{},'Excluir foto #'+photo.id+'?'),el('p',{class:'muted'},'A miniatura e o arquivo original serão removidos dos tópicos MQTT.'),el('div',{class:'row'},
     el('button',{onclick:()=>showModal(null)},'Cancelar'),
     el('button',{class:'danger',onclick:async()=>{
-      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);state.photos.delete(photo.id);state.full.delete(photo.id);showModal(null);render()}catch{toast('Não foi possível excluir')}
+      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);state.photos.delete(photo.id);state.full.delete(photo.id);saveLocalCache();showModal(null);render()}catch{toast('Não foi possível excluir')}
     }},'Confirmar exclusão')));
 }
 function renderAdminOrders(app){
@@ -488,7 +568,7 @@ function renderAdminOrders(app){
         try{
           if(approved)await publish(TOPIC.approval(order.phone,order.id),null);
           else await publish(TOPIC.approval(order.phone,order.id),{id:order.id,ts:Date.now()});
-          toast(approved?'Download bloqueado':'Download liberado');
+          if(approved)state.approved.delete(order.id);else state.approved.add(order.id);saveLocalCache();toast(approved?'Download bloqueado':'Download liberado');render();
         }catch{toast('Falha na comunicação')}
       }},approved?'Bloquear download':'Liberar download'),
       el('button',{class:'danger',onclick:async()=>{
@@ -520,7 +600,7 @@ function renderAdminPayment(app){
     el('button',{class:'primary',onclick:async()=>{
       const config={...state.cfg,pixKey:key.value.trim(),pixName:name.value.trim()||'Hewerton',pixCity:city.value.trim()||'Natal',price:Number(price.value)||50,whatsapp:whatsapp.value.replace(/\D/g,'')};
       if(password.value){if(password.value.length<8){toast('Use uma senha com pelo menos 8 caracteres');return}config.passwordHash=await hashPassword(password.value)}
-      try{await publish(TOPIC.config,config);state.cfg=config;toast('Dados salvos')}catch{toast('Falha ao salvar')}
+      try{await publish(TOPIC.config,config);state.cfg=config;saveLocalCache();toast('Dados salvos')}catch{toast('Falha ao salvar')}
     }},'Salvar dados')));
 }
 
