@@ -29,7 +29,7 @@ label{display:block;margin:13px 0 6px;color:var(--muted);font-size:.83rem;font-w
 .lightbox{z-index:50;align-items:stretch;background:#000;flex-direction:column}.lightbox .stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:55px 12px 12px;isolation:isolate}.lightbox img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none}.lightbox .stage:after{content:"HEWERTON FOTOGRAFIA  •  HEWERTON FOTOGRAFIA  •  HEWERTON FOTOGRAFIA";position:absolute;inset:-15%;display:grid;place-items:center;text-align:center;font-size:clamp(24px,5vw,42px);font-weight:1000;line-height:3.2;letter-spacing:.18em;color:#ffffffc9;text-shadow:0 2px 8px #000,0 0 14px #000;background:repeating-linear-gradient(-32deg,transparent 0 38px,#ffffff25 39px 43px,transparent 44px 82px);pointer-events:none}.lightbox .close{position:absolute;right:12px;top:12px;z-index:3}.lightbox .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:#101a2b;border-top:1px solid var(--line)}.lightbox .foot .grow{flex:1}
 #toast{position:fixed;z-index:80;bottom:100px;left:50%;transform:translateX(-50%);background:#172943;border:1px solid #68a1ff66;border-radius:30px;padding:10px 17px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1}
 .qr{display:block;width:190px;height:190px;object-fit:contain;background:white;padding:8px;border-radius:12px;margin:12px auto}
-.catalog-tools{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 17px}.album-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.album-heading h2{margin:0;font-size:1.2rem}.photo-meta{padding:10px 12px 13px}.photo-person{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo-album{font-size:.76rem;color:var(--muted);margin-top:2px}.album-select{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.album-select button{white-space:nowrap;flex:0 0 auto}.album-select button.active{border-color:var(--blue);color:var(--blue);background:#68a1ff18}.search-count{font-size:.78rem;color:var(--muted);margin:0 0 10px}@media(min-width:650px){.catalog-tools{grid-template-columns:1fr 230px}.hero{padding-top:54px}}@media(max-width:380px){main{padding-left:10px;padding-right:10px}.grid{gap:8px}.card{border-radius:13px}.photo-id{font-size:10px;padding:4px 7px}.photo-price{font-size:.92rem}.photo:after{font-size:17px}.cart{left:8px;right:8px}.brand{letter-spacing:.08em;font-size:.78rem}}@media(orientation:landscape) and (max-height:520px){.hero{padding:20px 8px}.modal{max-height:95vh}.lightbox .stage{padding-top:48px}}
+.catalog-tools{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 17px}.album-card{cursor:pointer;display:flex;flex-direction:column;min-height:220px}.album-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#15243a}.album-cover img{width:100%;height:100%;object-fit:cover;display:block}.album-cover:after{content:'HEWERTON FOTOGRAFIA';position:absolute;inset:0;display:grid;place-items:center;font-weight:1000;letter-spacing:.13em;color:#ffffffbb;text-shadow:0 2px 8px #000;background:#0002}.album-info{padding:13px}.album-info strong{display:block;font-size:1rem}.album-info small{color:var(--muted)}.album-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.whatsapp-float{position:fixed;z-index:29;right:16px;bottom:calc(85px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;padding:0;background:#20bd68;color:#fff;border:0;font-size:25px;box-shadow:0 8px 28px #0008}.whatsapp-inline{background:#159c58;border:0;color:white}.album-admin{margin:18px 0}.album-admin h3{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--blue);background:#68a1ff12;border-radius:8px}.album-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.album-heading h2{margin:0;font-size:1.2rem}.photo-meta{padding:10px 12px 13px}.photo-person{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo-album{font-size:.76rem;color:var(--muted);margin-top:2px}.album-select{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.album-select button{white-space:nowrap;flex:0 0 auto}.album-select button.active{border-color:var(--blue);color:var(--blue);background:#68a1ff18}.search-count{font-size:.78rem;color:var(--muted);margin:0 0 10px}@media(min-width:650px){.catalog-tools{grid-template-columns:1fr 230px}.hero{padding-top:54px}}@media(max-width:380px){main{padding-left:10px;padding-right:10px}.grid{gap:8px}.card{border-radius:13px}.photo-id{font-size:10px;padding:4px 7px}.photo-price{font-size:.92rem}.photo:after{font-size:17px}.cart{left:8px;right:8px}.brand{letter-spacing:.08em;font-size:.78rem}}@media(orientation:landscape) and (max-height:520px){.hero{padding:20px 8px}.modal{max-height:95vh}.lightbox .stage{padding-top:48px}}
 
 /* POLIMENTO MOBILE-FIRST: alvos de toque maiores, hierarquia e navegação compacta */
 button{min-height:48px;padding:12px 17px;border-radius:15px;font-size:.94rem;letter-spacing:.01em;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,border-color .16s ease;touch-action:manipulation}
@@ -129,12 +129,19 @@ const $=s=>document.querySelector(s);
 const state={
   photos:new Map(),full:new Map(),orders:new Map(),approved:new Set(),
   cfg:{...DEFAULTS},tab:'gallery',adminTab:'photos',selected:new Set(),albumFilter:'all',photoSearch:'',
-  admin:false,connected:false,synced:false,uploadMessage:'',client:null,
+  admin:false,connected:false,synced:false,uploadMessage:'',client:null,albumOpen:false,
   subscriptions:new Set()
 };
 let customer=null,lightboxId=null,toastTimer=null;
 const CACHE_KEY='hw_catalog_cache_v2';
+const PHOTO_DB='hewerton_fotografia_db',PHOTO_STORE='photos',ORIGINAL_STORE='originals';
+function openPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponível'));return}const req=indexedDB.open(PHOTO_DB,2);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(PHOTO_STORE))req.result.createObjectStore(PHOTO_STORE,{keyPath:'id'});if(!req.result.objectStoreNames.contains(ORIGINAL_STORE))req.result.createObjectStore(ORIGINAL_STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function persistPhotoLocal(photo){try{const db=await openPhotoDB();await new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,'readwrite');tx.objectStore(PHOTO_STORE).put(photo);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(error){console.warn('Cache local da foto indisponível',error)}}
+async function persistOriginalLocal(id,img){try{const db=await openPhotoDB();await new Promise((resolve,reject)=>{const tx=db.transaction(ORIGINAL_STORE,'readwrite');tx.objectStore(ORIGINAL_STORE).put({id,img});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(error){console.warn('Cache local do original indisponível',error)}}
+async function restorePhotosFromDB(){try{const db=await openPhotoDB();const read=store=>new Promise((resolve,reject)=>{const tx=db.transaction(store,'readonly'),req=tx.objectStore(store).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});const [photos,originals]=await Promise.all([read(PHOTO_STORE),read(ORIGINAL_STORE)]);db.close();photos.forEach(photo=>{if(photo?.id&&!state.photos.has(photo.id))state.photos.set(photo.id,photo)});originals.forEach(item=>{if(item?.id&&item.img)state.full.set(item.id,item.img)});render()}catch(error){console.warn('Não foi possível restaurar fotos locais',error)}}
+function deletePhotoLocal(id){openPhotoDB().then(db=>{const tx=db.transaction([PHOTO_STORE,ORIGINAL_STORE],'readwrite');tx.objectStore(PHOTO_STORE).delete(id);tx.objectStore(ORIGINAL_STORE).delete(id);tx.oncomplete=()=>db.close()}).catch(()=>{})}
 function saveLocalCache(){
+  state.photos.forEach(photo=>persistPhotoLocal(photo));
   try{
     const payload={savedAt:Date.now(),cfg:state.cfg,photos:[...state.photos.values()],orders:[...state.orders.values()],approved:[...state.approved]};
     localStorage.setItem(CACHE_KEY,JSON.stringify(payload));
@@ -256,47 +263,51 @@ function render(){
   if(state.tab==='orders')renderCustomerOrders(app);
   if(state.tab==='admin')renderAdmin(app);
   renderCart();
+  renderWhatsAppFloat();
 }
+function whatsappMessage(order){return `Olá! Sou ${order.name}. Fiz o pedido ${order.id} no site ${state.cfg.name||'Hewerton Fotografia'}.
+Valor: ${money(order.total)}.
+Fotos: ${order.photos.map(id=>'#'+id).join(', ')}.
+Estou enviando o comprovante do Pix para confirmar o pagamento.
+
+[Anexarei o comprovante nesta conversa.]`}
+function openWhatsApp(order){
+  const phone=(state.cfg.whatsapp||'').replace(/\D/g,'');
+  if(!phone){toast('O fotógrafo ainda não configurou o WhatsApp.');return}
+  const text=order?whatsappMessage(order):`Olá! Gostaria de informações sobre as fotografias de ${state.cfg.name||'Hewerton Fotografia'}.`;
+  window.open('https://wa.me/55'+phone+'?text='+encodeURIComponent(text),'_blank','noopener');
+}
+function renderWhatsAppFloat(){
+  let old=$('#whatsappFloat');if(old)old.remove();
+  if(!state.cfg.whatsapp)return;
+  const btn=el('button',{id:'whatsappFloat',class:'whatsapp-float',title:'Falar pelo WhatsApp','aria-label':'Falar pelo WhatsApp',onclick:()=>openWhatsApp(null)},'☏');document.body.append(btn);
+}
+
 function albumKey(photo){return photo.albumId||'geral'}
 function albumTitle(photo){return photo.albumTitle||'Geral'}
 function renderGallery(app){
   const photos=sortedPhotos();
-  app.append(el('section',{class:'hero'},
-    el('h1',{},state.cfg.name||'Hewerton'),
-    el('p',{},state.cfg.tagline),
-    el('div',{class:'pills'},el('span',{class:'pill'},photos.length+' fotografias'),el('span',{class:'pill'},new Set(photos.map(albumKey)).size+' álbuns'),el('span',{class:'pill'},'Pagamento via Pix'),el('span',{class:'pill'},'Alta resolução'))
-  ));
-  if(!photos.length){app.append(el('div',{class:'empty'},state.connected?'O álbum ainda não possui fotografias.':'Conectando ao álbum…'));return}
-  const albums=new Map();photos.forEach(p=>albums.set(albumKey(p),albumTitle(p)));
-  const albumBar=el('div',{class:'album-select'});
-  albumBar.append(el('button',{class:state.albumFilter==='all'?'active':'',onclick:()=>{state.albumFilter='all';render()}},'Todos os álbuns'));
-  [...albums.entries()].forEach(([id,title])=>albumBar.append(el('button',{class:state.albumFilter===id?'active':'',onclick:()=>{state.albumFilter=id;render()}},title)));
-  const search=el('input',{type:'search',placeholder:'Pesquisar pelo nome da pessoa…',value:state.photoSearch,'aria-label':'Pesquisar pelo nome da pessoa'});
-  const albumSelect=el('select',{'aria-label':'Filtrar por álbum'});
-  albumSelect.append(el('option',{value:'all'},'Todos os álbuns'));
-  [...albums.entries()].forEach(([id,title])=>albumSelect.append(el('option',{value:id},title)));
-  albumSelect.value=state.albumFilter;
-  const grid=el('div',{class:'grid'}),count=el('p',{class:'search-count'});
-  const cards=[];
-  photos.forEach(photo=>{
+  app.append(el('section',{class:'hero'},el('h1',{},state.cfg.name||'Hewerton'),el('p',{},state.cfg.tagline),el('div',{class:'pills'},el('span',{class:'pill'},photos.length+' fotografias'),el('span',{class:'pill'},new Set(photos.map(albumKey)).size+' álbuns'),el('span',{class:'pill'},'Pagamento via Pix'),el('span',{class:'pill'},'Alta resolução'))));
+  if(!photos.length){app.append(el('div',{class:'empty'},state.connected?'Nenhum álbum publicado ainda.':'Carregando os álbuns…'));return}
+  const albums=new Map();photos.forEach(p=>{if(!albums.has(albumKey(p)))albums.set(albumKey(p),{title:albumTitle(p),photos:[]});albums.get(albumKey(p)).photos.push(p)});
+  if(!state.albumOpen||!albums.has(state.albumFilter)){
+    state.albumOpen=false;state.albumFilter='all';
+    const grid=el('div',{class:'grid'});
+    [...albums.entries()].forEach(([id,a])=>{
+      const cover=a.photos[0];
+      grid.append(el('article',{class:'card album-card',onclick:()=>{state.albumFilter=id;state.albumOpen=true;render()}},el('div',{class:'album-cover'},el('img',{src:cover.thumb,alt:'Capa do álbum '+a.title,draggable:'false'})),el('div',{class:'album-info'},el('strong',{},a.title),el('small',{},a.photos.length+' fotografia(s) · Toque para abrir'))));
+    });
+    app.append(el('div',{class:'album-heading'},el('h2',{},'Álbuns e eventos')) ,grid);return;
+  }
+  const album=albums.get(state.albumFilter);
+  app.append(el('div',{class:'album-title-row'},el('div',{},el('h2',{},album.title),el('p',{class:'muted'},album.photos.length+' fotografia(s)')),el('button',{class:'ghost',onclick:()=>{state.albumOpen=false;state.albumFilter='all';render()}},'← Álbuns')));
+  const grid=el('div',{class:'grid'});
+  album.photos.forEach(photo=>{
     const selected=state.selected.has(photo.id);
-    const image=el('div',{class:'photo',onclick:()=>openLightbox(photo.id),oncontextmenu:e=>e.preventDefault()},
-      el('img',{src:photo.thumb,alt:'Prévia de '+(photo.personName||'fotografia')+' - '+photo.id,draggable:'false'}),
-      el('span',{class:'photo-id'},'#'+photo.id),el('span',{class:'photo-price'},money(photo.price)),
-      el('button',{class:'select',title:'Selecionar fotografia',onclick:e=>{e.stopPropagation();toggleSelection(photo.id)}},selected?'✓':'+')
-    );
-    const card=el('article',{class:'card'+(selected?' selected':''),'data-album':albumKey(photo),'data-person':(photo.personName||'').toLocaleLowerCase('pt-BR')},
-      image,el('div',{class:'photo-meta'},el('div',{class:'photo-person'},photo.personName||'Pessoa não identificada'),el('div',{class:'photo-album'},albumTitle(photo))));
-    cards.push(card);grid.append(card);
+    const image=el('div',{class:'photo',onclick:()=>openLightbox(photo.id),oncontextmenu:e=>e.preventDefault()},el('img',{src:photo.thumb,alt:'Prévia protegida - '+photo.id,draggable:'false'}),el('span',{class:'photo-id'},'#'+photo.id),el('span',{class:'photo-price'},money(photo.price)),el('button',{class:'select',title:'Selecionar fotografia',onclick:e=>{e.stopPropagation();toggleSelection(photo.id)}},selected?'✓':'+'));
+    grid.append(el('article',{class:'card'+(selected?' selected':'')},image,el('div',{class:'photo-meta'},el('div',{class:'photo-album'},album.title))));
   });
-  const applyFilter=()=>{
-    const term=search.value.trim().toLocaleLowerCase('pt-BR');let visible=0;
-    cards.forEach(card=>{const matchAlbum=state.albumFilter==='all'||card.dataset.album===state.albumFilter;const matchName=!term||card.dataset.person.includes(term);const show=matchAlbum&&matchName;card.hidden=!show;if(show)visible++});
-    count.textContent=visible+' fotografia(s) encontrada(s)';
-  };
-  search.addEventListener('input',applyFilter);
-  albumSelect.addEventListener('change',()=>{state.albumFilter=albumSelect.value;render()});
-  app.append(albumBar,el('div',{class:'catalog-tools'},search,albumSelect),count,grid);applyFilter();
+  app.append(grid);
 }
 function toggleSelection(id){
   state.selected.has(id)?state.selected.delete(id):state.selected.add(id);
@@ -421,7 +432,7 @@ function renderCustomerOrders(app){
         card.append(button);
         if(!state.full.has(id)&&state.client?.connected){state.client.subscribe(TOPIC.full+id,{qos:1});state.subscriptions.add(TOPIC.full+id)}
       });
-    }else card.append(el('button',{onclick:()=>showPix(order)},'Ver dados do Pix'));
+    }else card.append(el('div',{class:'row'},el('button',{onclick:()=>showPix(order)},'Ver dados do Pix'),el('button',{class:'whatsapp-inline',onclick:()=>openWhatsApp(order)},'Enviar comprovante pelo WhatsApp')));
     app.append(card);
   });
 }
@@ -486,7 +497,7 @@ function loadImage(file){
     image.src=url;
   });
 }
-function resizeOriginal(image,max=2200,quality=.84){
+function resizeOriginal(image,max=1800,quality=.72){
   const scale=Math.min(1,max/Math.max(image.naturalWidth,image.naturalHeight));
   const canvas=document.createElement('canvas');
   canvas.width=Math.round(image.naturalWidth*scale);canvas.height=Math.round(image.naturalHeight*scale);
@@ -497,58 +508,54 @@ function slugify(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g
 function renderAdminPhotos(app){
   const panel=el('section',{class:'panel'});
   const price=el('input',{type:'number',min:'0.01',step:'0.01',value:state.cfg.price});
-  const album=el('input',{type:'text',maxlength:'70',placeholder:'Ex.: Casamento de Ana e Pedro, Aniversário 2026…'});
+  const album=el('input',{type:'text',maxlength:'70',placeholder:'Ex.: Casamento, aniversário, ensaio…'});
   const files=el('input',{type:'file',accept:'image/*',multiple:'true'});
-  const names=el('textarea',{placeholder:'Nome de cada pessoa, um por linha, na mesma ordem dos arquivos.\nExemplo:\nMaria Silva\nJoão Souza\nFamília Oliveira'});
-  const message=el('p',{class:'note'},state.uploadMessage||'Crie um álbum pelo título do evento e informe os nomes na ordem dos arquivos.');
+  const message=el('p',{class:'note'},state.uploadMessage||'Escolha o álbum e as fotos. Cada imagem será salva no cache local automaticamente.');
   const upload=el('button',{class:'primary',onclick:async()=>{
     const amount=Number(price.value),albumTitleValue=album.value.trim();
     if(!(amount>0)){message.textContent='Informe um preço válido.';return}
     if(!albumTitleValue){message.textContent='Informe o título do álbum/evento.';return}
     if(!state.connected){message.textContent='Sem conexão MQTT.';return}
     const selectedFiles=[...files.files];if(!selectedFiles.length){message.textContent='Escolha pelo menos uma foto.';return}
-    const personNames=names.value.split(/\r?\n/).map(v=>v.trim());
-    const albumId=slugify(albumTitleValue);
-    let next=sortedPhotos().reduce((max,p)=>Math.max(max,Number(p.id)||0),0);
-    upload.disabled=true;
+    const albumId=slugify(albumTitleValue);let next=sortedPhotos().reduce((max,p)=>Math.max(max,Number(p.id)||0),0);upload.disabled=true;
     for(let i=0;i<selectedFiles.length;i++){
       try{
-        message.textContent=`Preparando ${i+1} de ${selectedFiles.length}…`;
+        message.textContent=`Otimizando foto ${i+1} de ${selectedFiles.length}…`;
         const image=await loadImage(selectedFiles[i]),id=String(++next).padStart(4,'0');
-        const original=resizeOriginal(image),thumbnail=makeWatermarkedThumbnail(image);
-        const personName=personNames[i]||selectedFiles[i].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'Pessoa não identificada';
-        // AVISO: nesta versão de demonstração, o original ainda trafega no MQTT.
-        // Não publique originais em broker público em um serviço comercial.
+        const thumbnail=makeWatermarkedThumbnail(image);
+        const photo={id,price:amount,thumb:thumbnail,albumId,albumTitle:albumTitleValue,ts:Date.now()};
+        state.photos.set(id,photo);persistPhotoLocal(photo);saveLocalCache();render();
+        message.textContent=`Salvando foto ${i+1} de ${selectedFiles.length}…`;
+        await publish(TOPIC.photos+id,photo);
+        message.textContent=`Preparando arquivo original ${i+1} de ${selectedFiles.length}…`;
+        const original=resizeOriginal(image,1800,.72);
+        state.full.set(id,original);persistOriginalLocal(id,original);
         await publish(TOPIC.full+id,{img:original});
-        await publish(TOPIC.photos+id,{id,price:amount,thumb:thumbnail,personName,albumId,albumTitle:albumTitleValue,ts:Date.now()});
-      }catch(error){message.textContent='Falha ao enviar: '+error.message;upload.disabled=false;return}
+        saveLocalCache();
+      }catch(error){message.textContent='Falha ao salvar a foto: '+error.message;upload.disabled=false;return}
     }
-    files.value='';names.value='';message.textContent='Álbum publicado com marca-d’água reforçada.';upload.disabled=false;
-  }},'Publicar álbum e fotografias');
-  panel.append(el('h2',{},'Criar álbum / evento'),el('p',{class:'muted'},'Todas as fotos enviadas nesta publicação ficarão agrupadas no mesmo álbum. O cliente poderá filtrar pelo evento e pesquisar pelo nome da pessoa.'),
-    el('label',{},'Título do álbum ou evento'),album,el('label',{},'Preço por fotografia (R$)'),price,
-    el('label',{},'Fotografias'),files,el('label',{},'Nomes das pessoas (um por linha, na mesma ordem dos arquivos)'),names,upload,message);
+    files.value='';message.textContent='Álbum salvo e publicado. As fotos já estão organizadas por álbum.';upload.disabled=false;render();
+  }},'Adicionar fotos ao álbum');
+  panel.append(el('h2',{},'Criar álbum / evento'),el('p',{class:'muted'},'As fotografias serão agrupadas pelo título do álbum. Não é necessário informar nomes de pessoas.'),el('label',{},'Título do álbum ou evento'),album,el('label',{},'Preço por fotografia (R$)'),price,el('label',{},'Selecionar fotografias'),files,upload,message);
   app.append(panel);
-  const albums=new Map();sortedPhotos().forEach(p=>albums.set(albumKey(p),albumTitle(p)));
-  if(albums.size){const summary=el('section',{class:'panel'},el('h3',{},'Álbuns cadastrados'));[...albums.entries()].forEach(([id,title])=>summary.append(el('p',{class:'muted'},title+' · '+sortedPhotos().filter(p=>albumKey(p)===id).length+' foto(s)')));app.append(summary)}
-  const grid=el('div',{class:'grid'});
-  sortedPhotos().forEach(photo=>{
-    const newPrice=el('input',{type:'number',min:'0.01',step:'0.01',value:photo.price});
-    const newName=el('input',{type:'text',maxlength:'90',value:photo.personName||'',placeholder:'Nome da pessoa'});
-    const save=el('button',{onclick:async()=>{
-      const value=Number(newPrice.value);if(!(value>0))return;
-      try{await publish(TOPIC.photos+photo.id,{...photo,price:value,personName:newName.value.trim()||'Pessoa não identificada'});state.photos.set(photo.id,{...photo,price:value,personName:newName.value.trim()||'Pessoa não identificada'});saveLocalCache();toast('Foto atualizada')}catch{toast('Falha ao salvar')}
-    }},'Salvar dados');
-    const remove=el('button',{class:'danger',onclick:()=>confirmDelete(photo)},'Excluir');
-    grid.append(el('article',{class:'card'},el('div',{class:'photo'},el('img',{src:photo.thumb,alt:''}),el('span',{class:'photo-id'},'#'+photo.id)),el('div',{style:'padding:10px'},el('div',{class:'muted'},albumTitle(photo)),el('label',{},'Nome da pessoa'),newName,el('label',{},'Preço'),newPrice,el('div',{class:'row'},save,remove))));
-  });
-  app.append(grid);
+  const albums=new Map();sortedPhotos().forEach(p=>{if(!albums.has(albumKey(p)))albums.set(albumKey(p),{title:albumTitle(p),photos:[]});albums.get(albumKey(p)).photos.push(p)});
+  for(const [id,a] of albums){
+    const section=el('section',{class:'album-admin'},el('h3',{},a.title+' · '+a.photos.length+' foto(s)'));
+    const grid=el('div',{class:'grid'});
+    a.photos.forEach(photo=>{
+      const newPrice=el('input',{type:'number',min:'0.01',step:'0.01',value:photo.price});
+      const save=el('button',{onclick:async()=>{const value=Number(newPrice.value);if(!(value>0))return;try{const updated={...photo,price:value,ts:Date.now()};state.photos.set(photo.id,updated);saveLocalCache();await publish(TOPIC.photos+photo.id,updated);toast('Preço salvo')}catch{toast('Falha ao salvar')}}},'Salvar preço');
+      const remove=el('button',{class:'danger',onclick:()=>confirmDelete(photo)},'Excluir');
+      grid.append(el('article',{class:'card'},el('div',{class:'photo'},el('img',{src:photo.thumb,alt:'',draggable:'false'}),el('span',{class:'photo-id'},'#'+photo.id)),el('div',{style:'padding:10px'},el('div',{class:'muted'},'Foto #'+photo.id),el('label',{},'Preço (R$)'),newPrice,el('div',{class:'row'},save,remove))));
+    });
+    section.append(grid);app.append(section);
+  }
 }
 function confirmDelete(photo){
   showModal(el('h2',{},'Excluir foto #'+photo.id+'?'),el('p',{class:'muted'},'A miniatura e o arquivo original serão removidos dos tópicos MQTT.'),el('div',{class:'row'},
     el('button',{onclick:()=>showModal(null)},'Cancelar'),
     el('button',{class:'danger',onclick:async()=>{
-      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);state.photos.delete(photo.id);state.full.delete(photo.id);saveLocalCache();showModal(null);render()}catch{toast('Não foi possível excluir')}
+      try{await publish(TOPIC.photos+photo.id,null);await publish(TOPIC.full+photo.id,null);state.photos.delete(photo.id);deletePhotoLocal(photo.id);state.full.delete(photo.id);saveLocalCache();showModal(null);render()}catch{toast('Não foi possível excluir')}
     }},'Confirmar exclusão')));
 }
 function renderAdminOrders(app){
@@ -612,6 +619,7 @@ window.addEventListener('beforeprint',()=>document.body.classList.add('printing'
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 
 render();
+restorePhotosFromDB();
 connectMQTT();
 </script>
 </body>
